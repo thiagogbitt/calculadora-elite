@@ -87,6 +87,10 @@ details li{margin:4px 0}
 .evo .vs span{font-size:13px;color:#b9b49f}
 .evo .dn{font:800 30px/1 "Barlow Condensed",sans-serif;color:#7ddc8f}
 .offer{background:#f3efe2;color:#151a12}
+.seq{margin:6px 0 10px;padding-left:20px;font-size:15px;color:#d8d3c2}
+.seq li{margin:5px 0}
+.seq li.ok{color:#7ddc8f}
+.seq b{color:#f3efe2}
 .offer h3{margin:0 0 6px;font:800 26px/1.1 "Barlow Condensed",sans-serif}
 .offer .cta.g{background:#151a12;color:#f3efe2}
 .offer small{display:block;margin-top:8px;font-size:13px;color:#5d5f52;text-align:center}
@@ -260,9 +264,9 @@ const render=()=>{
  const nx=document.getElementById("next3c"),of=document.getElementById("offer"),ev=document.getElementById("evo");
  if(r.t>0){
   nx.hidden=false;
-  nx.innerHTML=`<h3>Próximo passo: montar o seu Plano 3C</h3><p>Seu maior vazamento é ${x[0].toLowerCase()}. O Plano 3C mostra, problema por problema, quem resolve na hora, quem faz o plano B e o que só você decide.</p><a class="cta g" href="https://thiagogbitt.github.io/plano-3c/?v=${top}">Montar meu Plano 3C</a><button class="cta l" type="button" id="snap">Guardar este diagnóstico para comparar depois</button>`;
+  nx.innerHTML=`<h3>O caminho daqui para frente</h3><ol class="seq"><li class="ok"><b>Diagnóstico</b> feito: seu maior vazamento é ${x[0].toLowerCase()}.</li><li><b>Plano 3C</b> 🔒 quem resolve cada problema: Conduta, Contingência e Comando.</li><li><b>Filtro decisório</b> 🔒 decidir só o que é seu, com critério.</li></ol><p>O Plano 3C e o Filtro decisório são liberados dentro do Desafio.</p><button class="cta l" type="button" id="snap">Guardar este diagnóstico para comparar depois</button>`;
   of.hidden=false;
-  of.innerHTML=`<h3>Quer fechar esse vazamento em 7 dias?</h3><p>No Desafio Empresário de Elite você aplica o Plano 3C na sua empresa, um passo por dia, com as aulas do Sargento Bittencourt.</p><a class="cta g" href="${CK}" target="_blank" rel="noopener">Entrar no Desafio por R$ 67</a><small>Já está no Desafio? Siga para o ${x[2]}, no pilar ${x[1]}.</small>`;
+  of.innerHTML=`<h3>Quer fechar esse vazamento em 7 dias?</h3><p>No Desafio Empresário de Elite você libera o Plano 3C e o Filtro decisório e aplica os dois na sua empresa, um passo por dia, com as aulas do Sargento Bittencourt.</p><a class="cta g" href="${CK}" target="_blank" rel="noopener">Entrar no Desafio por R$ 67</a><small>Já está no Desafio? Siga para o ${x[2]}, no pilar ${x[1]}. O Plano 3C e o Filtro estão no módulo Bônus.</small>`;
  }else{nx.hidden=true;of.hidden=true}
  const hs=hist();
  if(hs.length&&r.t>0&&Math.round(r.t)!==hs[0].t){const f=hs[0],dif=f.t-r.t,pcd=f.t?Math.round(dif/f.t*100):0;
