@@ -1,0 +1,264 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Calculadora do custo oculto</title>
+<meta name="claude:search" content="Calculadora em português que mostra quanto custa o tempo que uma empresa perde por mês com interrupções, erros e decisões paradas. Abre em branco e faz oito perguntas simples, uma por tela, com exemplo, a conta explicada e estimativas que a pessoa pode ajustar. O resultado aparece num painel escuro com o valor mínimo do mês e do ano, barras por tipo de perda e por onde começar. No fim mostra as metas de redução de 30% e 50% com o método. Parecida com um diagnóstico empresarial passo a passo.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@600;700;800&family=Barlow:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+/* VOICE work: diagnóstico de dinheiro para o dono, direto e calmo, uma coisa de cada vez
+   IDEA o relatório de missão: cada pergunta é um item do checklist, o painel é a conta do prejuízo
+   PICTURE o prejuízo do mês em número gigante, crescendo a cada resposta, com as barras de cada vazamento
+   COLOUR fundo areia claro (noite: oliva quase preto), painel oliva escuro, dourado para o caminho, vermelho só para perda
+   TYPE Barlow Condensed 800 nas perguntas e números + Barlow no texto
+   LAYOUT laptop: cartão da pergunta à esquerda, painel do resultado fixo à direita; celular: pergunta, depois o painel, barra fixa com o total */
+:root{color-scheme:light dark;--bg:light-dark(#efe9dc,#11140f);--card:light-dark(#fffdf8,#1b2018);--ink:light-dark(#1a1d16,#ece6d6);--mut:light-dark(#5d6152,#a8a593);--line:light-dark(#d9d1bd,#2e3528);--gold:light-dark(#8a6610,#d9b45a)}
+:root[data-theme=light]{color-scheme:light}
+:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+html,body{margin:0}
+body{background:var(--bg);color:var(--ink);font:17px/1.55 Barlow,system-ui,sans-serif;overflow-x:clip}
+h1,h2,.big,.kp b{font-family:"Barlow Condensed",Impact,sans-serif}
+.wrap{max-width:1180px;margin:0 auto;padding:clamp(20px,3vw,40px) max(4vw,16px)}
+h1{font-size:clamp(32px,4.4vw,48px);line-height:1.05;margin:0 0 6px;text-wrap:balance;font-weight:800}
+.lead{margin:0;color:var(--mut);max-width:60ch}
+.grid{display:grid;grid-template-columns:minmax(0,1.05fr) minmax(0,.95fr);gap:clamp(18px,2.6vw,36px);margin-top:22px;align-items:start}
+.card{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:clamp(18px,2.8vw,32px)}
+.prog{display:flex;justify-content:space-between;gap:10px;font-size:15px;color:var(--mut);margin-bottom:8px}
+.prog b{color:var(--gold);font-weight:600}
+.track{height:6px;background:var(--line);border-radius:3px;overflow:hidden;margin-bottom:22px}
+.track i{display:block;height:100%;background:var(--gold);transition:width .3s ease}
+h2{font-size:clamp(28px,3.4vw,36px);line-height:1.08;margin:0 0 8px;text-wrap:balance}
+.why{margin:0 0 18px;color:var(--mut)}
+.in{display:flex;align-items:center;border:2px solid var(--line);border-radius:12px;background:var(--bg);max-width:360px}
+.in:focus-within{border-color:var(--gold)}
+.in button{width:52px;height:56px;border:0;background:transparent;color:var(--ink);font-size:26px;cursor:pointer;flex:none}
+.in input{flex:1;width:100%;height:56px;border:0;background:transparent;color:var(--ink);font:700 26px "Barlow Condensed",sans-serif;text-align:center;outline:0}
+.in span{color:var(--mut);font-size:15px;white-space:nowrap;padding-right:4px}
+.ex{margin:12px 0 0;font-size:15px;color:var(--mut)}
+.calc{margin:16px 0 0;padding:12px 14px;border-radius:10px;background:color-mix(in srgb,var(--gold) 14%,transparent);font-size:15px}
+.calc b{white-space:nowrap}
+.err{color:#b3261e;font-size:15px;margin:10px 0 0;min-height:1em}
+.nav{display:flex;justify-content:space-between;gap:10px;margin-top:22px}
+.btn{min-height:50px;padding:0 22px;border-radius:12px;border:1px solid var(--ink);background:var(--ink);color:var(--bg);font:600 17px Barlow,sans-serif;cursor:pointer}
+.btn.ghost{background:transparent;color:var(--ink);border-color:var(--line)}
+.btn:disabled{opacity:.35;cursor:default}
+button:focus-visible{outline:3px solid var(--gold);outline-offset:2px}
+.res{position:sticky;top:16px;background:#151a12;color:#ece6d6;border-radius:16px;padding:clamp(20px,2.6vw,30px)}
+.res .lbl{color:#b9b49f;font-size:15px;margin:0}
+.big{font-size:clamp(52px,7vw,80px);font-weight:800;line-height:1;color:#ff6b5e;white-space:nowrap;margin:6px 0 2px;font-variant-numeric:tabular-nums}
+.big small{font-size:.36em;color:#b9b49f;font-weight:600}
+.kp{display:grid;grid-template-columns:repeat(auto-fit,minmax(8.5em,1fr));gap:10px;margin:16px 0 20px}
+.kp div{border:1px solid #2e3528;border-radius:10px;padding:10px 12px}
+.kp b{display:block;font-size:28px;line-height:1.05;font-weight:800;color:#d9b45a;white-space:nowrap}
+.kp span{font-size:14px;color:#b9b49f}
+.bars{display:grid;gap:11px}
+.bar{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:3px 10px;font-size:15px}
+.bar .t{grid-column:1/-1;height:10px;background:#262c21;border-radius:5px;overflow:hidden}
+.bar .t i{display:block;height:100%;background:#d9b45a;border-radius:5px;transition:width .35s ease}
+.bar.top .t i{background:#ff6b5e}
+.bar .v{white-space:nowrap;font-variant-numeric:tabular-nums;font-weight:600}
+.diag{margin-top:20px;padding:16px;border-radius:12px;background:#ece6d6;color:#1a1d16}
+.diag h3{margin:0 0 4px;font:800 24px/1.1 "Barlow Condensed",sans-serif}
+.diag p{margin:6px 0 0;font-size:16px}
+.diag .go{font-weight:600;color:#7a2a12}
+.tools{display:flex;gap:10px;flex-wrap:wrap;margin-top:16px}
+.tools button{min-height:44px;padding:0 16px;border-radius:10px;border:1px solid #3a4233;background:transparent;color:#ece6d6;font:600 15px Barlow,sans-serif;cursor:pointer}
+details{margin-top:16px;font-size:14px;color:#b9b49f}
+details summary{cursor:pointer;min-height:32px}
+details li{margin:4px 0}
+.mini{display:none}
+@media (prefers-reduced-motion:reduce){.track i,.bar .t i{transition:none}}
+@media (max-width:820px){.grid{grid-template-columns:minmax(0,1fr)}.res{position:static}.mini{display:flex;position:fixed;left:0;right:0;bottom:0;justify-content:space-between;align-items:center;background:#151a12;color:#ece6d6;padding:10px 16px;z-index:5;font-size:15px}.mini b{font:800 26px "Barlow Condensed",sans-serif;color:#ff6b5e;white-space:nowrap}body{padding-bottom:62px}}
+.min{margin:0;color:#b9b49f;font-size:14px}
+.plan{margin-top:16px;padding:18px;border-radius:12px;border:1px solid #d9b45a}
+.plan[hidden]{display:none}
+.plan h3{margin:0 0 6px;font:800 26px/1.1 "Barlow Condensed",sans-serif;color:#d9b45a}
+.plan>p{margin:0 0 12px;font-size:16px}
+.goal{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:2px 12px;padding:12px 0;border-top:1px solid #2e3528}
+.goal b{font:800 30px/1 "Barlow Condensed",sans-serif;color:#7ddc8f;white-space:nowrap;text-align:right}
+.goal span{font-size:15px;font-weight:600}
+.goal small{grid-column:1/-1;color:#b9b49f;font-size:14px}
+.goal .t{grid-column:1/-1;height:10px;background:#262c21;border-radius:5px;overflow:hidden;margin-top:6px}
+.goal .t i{display:block;height:100%;background:#7ddc8f;border-radius:5px}
+.uh{margin:14px 0 4px;font-weight:600}
+.uses{margin:0;padding-left:18px;font-size:15px}
+.uses li{margin:3px 0}
+.disc{margin:12px 0 0;font-size:13px;color:#8f8b78}
+.dl{display:grid;gap:10px}
+.drow{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:8px 12px;align-items:center}
+.txt{height:46px;border:1px solid var(--line);border-radius:10px;background:var(--bg);color:var(--ink);font:16px Barlow,sans-serif;padding:0 12px;width:100%}
+.txt:focus{outline:0;border-color:var(--gold)}
+@media (max-width:560px){.drow{grid-template-columns:minmax(0,1fr)}}
+.adj{margin-top:18px;padding:14px;border:1px dashed var(--line);border-radius:12px}
+.adjh{margin:0 0 8px;font-size:14px;color:var(--mut)}
+.arow{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:6px 12px;align-items:center;padding:6px 0}
+.arow label{font-size:15px}
+.in.sm{max-width:220px;border-width:1px;border-radius:10px}
+.in.sm button{width:40px;height:42px;font-size:20px}
+.in.sm input{height:42px;font-size:20px;width:5ch}
+@media (max-width:480px){.arow{grid-template-columns:minmax(0,1fr)}}
+</style>
+</head>
+<body>
+<div class="wrap">
+<h1>Quanto custa o tempo que sua empresa perde por mês</h1>
+<p class="lead">8 perguntas rápidas sobre a sua rotina. O resultado soma o valor do tempo seu e da equipe que vai embora e o que as decisões paradas custam, com os números que você mesmo der. A maior parte não é dinheiro saindo do caixa: é dinheiro que deixa de entrar.</p>
+<div class="grid">
+<section class="card" id="card" aria-live="polite"></section>
+<aside class="res" id="res">
+<p class="lbl">Quanto você perde por mês</p>
+<div class="big" id="tot">R$ 0</div>
+<p class="min">Valor mínimo: todas as contas são feitas por baixo.</p>
+<div class="kp">
+<div><b id="ano">R$ 0</b><span>em 1 ano</span></div>
+<div><b id="hrs">0 h</b><span>do seu tempo por mês</span></div>
+<div><b id="dias">0 dias</b><span>de trabalho seu por mês</span></div>
+</div>
+<div class="bars" id="bars"></div>
+<div class="diag" id="diag"></div>
+<div class="plan" id="plan" hidden></div>
+<div class="tools"><button type="button" id="copy">Copiar meu resultado</button><button type="button" id="clear">Recomeçar</button></div>
+<details><summary>Como a conta é feita</summary><ul id="how"></ul></details>
+</aside>
+</div>
+</div>
+<div class="mini"><span>Custo por mês</span><b id="mtot">R$ 0</b></div>
+<script>
+{
+/* Estimativas: cada uma é um campo que o empresário pode ajustar. Valores de partida = os da planilha original do Desafio. */
+const Q=[
+ {k:"sal",g:"Sua hora",q:"Quanto você tira por mês da empresa?",why:"É com isso que descobrimos quanto vale uma hora sua. Some pró-labore e retiradas. Se você não tira um valor fixo, coloque quanto teria de pagar a um gerente para fazer o que você faz.",u:"R$",st:1000,ex:"Exemplo: R$ 15.000. Pode digitar 15000, 15.000 ou 15 mil.",req:1},
+ {k:"hd",g:"Sua hora",q:"Quantas horas por dia você trabalha?",why:"Junto com o valor anterior, vira o preço da sua hora. Conte também o tempo no celular resolvendo coisa da empresa.",u:"horas",st:1,ex:"Exemplo: 10 horas.",req:1,
+  adj:[["aDias","Dias que você trabalha por semana",5,1,"dias"]]},
+ {k:"eq",g:"Sua equipe",q:"Qual o salário médio da sua equipe?",why:"Sem contar você. Quando alguém da equipe para ou erra, esse tempo também custa.",u:"R$",st:100,ex:"Exemplo: R$ 2.500.",req:1},
+ {k:"int",g:"Onde vaza",q:"Quantas vezes por dia alguém interrompe você para uma decisão simples?",why:"Pessoalmente, por WhatsApp ou ligação: \"Posso fazer?\", \"Como resolvo?\", \"Onde está?\". A interrupção não custa só o tempo da pergunta. Uma pesquisa da Universidade da Califórnia (Gloria Mark) mediu que quem é interrompido leva em média 23 minutos para voltar à tarefa que fazia. Aqui usamos 20 minutos, por baixo.",u:"vezes",st:1,ex:"Exemplo: 6 vezes por dia.",
+  adj:[["aInt","Minutos que cada interrupção toma",15,5,"min"]]},
+ {k:"op",g:"Onde vaza",q:"Fora essas interrupções, quantas horas por semana você gasta resolvendo problemas que a equipe deveria resolver?",why:"Cliente reclamando, entrega atrasada, máquina parada: o que tem dono, mas cai em você. Não conte de novo o tempo das interrupções da pergunta anterior.",u:"horas",st:1,ex:"Exemplo: 5 horas por semana."},
+ {k:"err",g:"Onde vaza",q:"Quantas vezes por semana algo sai errado ou precisa ser refeito?",why:"Pedido errado, entrega trocada, cobrança errada, serviço refeito: erro por falta de clareza, porque ninguém sabia quem fazia, como ou quando. Conte só o tempo de corrigir o erro, sem repetir o que já entrou nas perguntas anteriores.",u:"vezes",st:1,ex:"Exemplo: 4 vezes por semana.",
+  adj:[["aErrEq","Minutos da equipe para corrigir cada erro",40,5,"min"],["aErrDono","Minutos seus em cada erro",15,5,"min"]]},
+ {k:"adi",g:"Onde vaza",list:1,q:"Que decisões importantes estão paradas esperando você?",why:"Escreva até 3 e quanto cada uma custa por mês enquanto não sai. Só você sabe esse número, então a calculadora não chuta nada aqui. Se nenhuma estiver parada, deixe em branco e siga.",ex:"Como estimar: reajuste de preço adiado = o que deixa de entrar por mês sem o reajuste. Funcionário que não rende e você não substitui = a parte do salário que não volta em trabalho. Fornecedor ruim que você não troca = o que ele faz você perder por mês."},
+ {k:"imp",g:"Onde vaza",q:"Neste mês, quantas vezes você precisou voltar atrás numa decisão e corrigir?",why:"Decisão tomada com pressa ou cansado que depois teve de ser desfeita: pedido mudado, ordem cancelada, acordo refeito. Conte só as que deram trabalho para corrigir.",u:"vezes",st:1,ex:"Exemplo: 2 vezes.",
+  adj:[["aImpH","Horas suas para corrigir cada uma",1,1,"h"],["aImpE","Horas da equipe para corrigir cada uma",1,1,"h"],["aImpR","Gasto em dinheiro para corrigir cada uma (frete, multa, material perdido). Se não teve, deixe 0",0,50,"R$"]]}
+];
+const FOCO=20;
+const L={
+ int:["Interrupções","Conduta","Dia 2","Rotina escrita responde a pergunta antes de ela chegar até você."],
+ op:["Problemas que não são seus","Contingência","Dia 3","Defina até onde o líder decide sem você. O que cabe nesse limite não sobe."],
+ err:["Erros e retrabalho","Conduta","Dia 2","Cada erro que se repete pede um passo a passo de quem faz o quê."],
+ adi:["Decisões paradas","Comando","Dia 4","Só o que é seu chega até você, e chega pronto para decidir."],
+ imp:["Decisões desfeitas","Filtro decisório","Dia 5","Passe a decisão pelo filtro antes de agir cansado ou com pressa."]};
+const DL=[1,2,3];
+const esc=s=>String(s??"").replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
+const D={};Q.forEach(q=>(q.adj||[]).forEach(a=>D[a[0]]=a[2]));
+const ST={};Q.forEach(q=>{ST[q.k]=q.st;(q.adj||[]).forEach(a=>ST[a[0]]=a[3])});DL.forEach(j=>ST["dv"+j]=500);
+const KEY="calc-dee-v6";
+let v={},i=0;
+try{const s=JSON.parse(localStorage.getItem(KEY)||"null");if(s&&s.v){v=s.v;i=Math.min(s.i|0,Q.length-1)}}catch(e){}
+const n=k=>(v[k]===undefined&&k in D)?D[k]:(+v[k]||0);
+const shown=k=>v[k]===undefined?(k in D?D[k]:""):v[k];
+const brl=x=>"R$ "+Math.round(x).toLocaleString("pt-BR");
+const num=(x,d)=>x.toLocaleString("pt-BR",{maximumFractionDigits:d});
+const hm=m=>{const h=Math.floor(m/60),r=Math.round(m%60);return h?(r?`${h} h ${r} min`:`${h} h`):`${r} min`};
+const calc=()=>{
+ const W=n("aDias")*4,H=n("hd")&&W?n("sal")/(n("hd")*W):0,T=n("eq")/220,mi=n("aInt")+FOCO;
+ const c={
+  int:n("int")*W*mi/60*H,
+  op:n("op")*4*H,
+  err:n("err")*4*(n("aErrEq")/60*T+n("aErrDono")/60*H),
+  adi:DL.reduce((s,j)=>s+n("dv"+j),0),
+  imp:n("imp")*(n("aImpH")*H+n("aImpE")*T+n("aImpR"))};
+ const h=n("int")*W*mi/60+n("op")*4+n("err")*4*n("aErrDono")/60+n("imp")*n("aImpH");
+ return {H,T,W,c,h,mi,t:Object.values(c).reduce((a,b)=>a+b,0)};
+};
+const explain=k=>{
+ const r=calc(),x=n(k);
+ if(k==="hd")return r.H?`Sua hora vale <b>${brl(r.H)}</b>. Conta: ${brl(n("sal"))} ÷ (${num(n("hd"),1)} h × ${num(r.W,0)} dias no mês). Esse é o preço de cada hora que você perde.`:"";
+ if(k==="eq")return r.T?`Cada hora da equipe custa <b>${brl(r.T)}</b>. Conta: ${brl(n("eq"))} ÷ 220 horas, o divisor da CLT para jornada de 44 h por semana. Sem contar encargos, então é por baixo.`:"";
+ if(k==="adi"){const it=DL.filter(j=>n("dv"+j));if(!it.length)return "";
+  return `${it.map(j=>`${esc(v["dn"+j])||"Decisão "+j}: ${brl(n("dv"+j))}`).join(" + ")} = <b>${brl(r.c.adi)} por mês</b>. Os valores são os que você estimou, sem nenhum número da calculadora.`}
+ if(!x)return "";
+ if(k==="int")return `Cada interrupção custa <b>${num(r.mi,0)} min</b> seus: ${num(n("aInt"),0)} do assunto + <b>${FOCO} para voltar ao foco</b>. ${num(x,1)} por dia = ${hm(x*r.mi)} por dia, ${hm(x*r.mi*r.W)} no mês × ${brl(r.H)} = <b>${brl(r.c.int)} por mês</b>.`;
+ if(k==="op")return `${num(x,1)} h por semana × 4 semanas = ${num(x*4,1)} h no mês × ${brl(r.H)} = <b>${brl(r.c.op)} por mês</b>.`;
+ if(k==="err")return `Cada erro custa ${num(n("aErrEq"),0)} min da equipe + ${num(n("aErrDono"),0)} min seus. ${num(x,1)} por semana = ${num(x*4,1)} no mês = <b>${brl(r.c.err)} por mês</b>.`;
+ if(k==="imp")return `Cada correção custa ${num(n("aImpH"),1)} h sua (${brl(n("aImpH")*r.H)}) + ${num(n("aImpE"),1)} h da equipe (${brl(n("aImpE")*r.T)})${n("aImpR")?` + ${brl(n("aImpR"))} de gasto`:""}. ${num(x,1)} no mês = <b>${brl(r.c.imp)} por mês</b>.`;
+ return "";
+};
+const box=k=>{const t=explain(k);return t?`<p class="calc">${t}</p>`:""};
+const field=(k,u,big)=>`<div class="in${big?"":" sm"}"><button type="button" data-d="-1" data-k="${k}" aria-label="Menos">−</button><input id="f-${k}" data-k="${k}" inputmode="decimal" placeholder="0" value="${shown(k)}" autocomplete="off"><span>${u}</span><button type="button" data-d="1" data-k="${k}" aria-label="Mais">+</button></div>`;
+const card=document.getElementById("card");
+const draw=()=>{
+ const q=Q[i],last=i===Q.length-1;
+ const adj=q.adj?`<div class="adj"><p class="adjh">Estimativas desta conta. Já vêm preenchidas por baixo: ajuste para a sua realidade.</p>${q.adj.map(a=>`<div class="arow"><label for="f-${a[0]}">${a[1]}</label>${field(a[0],a[4])}</div>`).join("")}</div>`:"";
+ card.innerHTML=`<div class="prog"><span>Pergunta ${i+1} de ${Q.length}</span><b>${q.g}</b></div>
+ <div class="track"><i style="width:${(i+1)/Q.length*100}%"></i></div>
+ <h2>${q.list?q.q:`<label for="f-${q.k}">${q.q}</label>`}</h2><p class="why">${q.why}</p>
+ ${q.list?`<div class="dl">${DL.map(j=>`<div class="drow"><input class="txt" id="t-${j}" data-t="dn${j}" placeholder="Decisão ${j}" aria-label="Decisão ${j}" value="${esc(v["dn"+j])}" autocomplete="off">${field("dv"+j,"R$ por mês")}</div>`).join("")}</div>`:field(q.k,q.u,1)}<p class="ex">${q.ex}</p>${adj}<div id="x">${box(q.k)}</div><p class="err" id="e"></p>
+ <div class="nav"><button class="btn ghost" type="button" id="back" ${i?"":"disabled"}>← Voltar</button><button class="btn" type="button" id="next">${last?"Ver meu diagnóstico":"Próxima →"}</button></div>`;
+};
+const parse=s=>{s=String(s).trim().toLowerCase().replace(/^r\$\s*/,"");if(!s)return "";const m=s.match(/^([\d.,]+)\s*mil$/);if(m){const b=parseFloat(m[1].replace(",","."));return Number.isFinite(b)?b*1000:""}const t=/^\d{1,3}(\.\d{3})+(,\d+)?$/.test(s)||s.includes(",")?s.replace(/\./g,"").replace(",","."):s;const x=parseFloat(t);return Number.isFinite(x)&&x>=0?x:""};
+const save=()=>{try{localStorage.setItem(KEY,JSON.stringify({v,i}))}catch(e){}};
+const how=()=>{const r=calc();document.getElementById("how").innerHTML=[
+ `Sua hora = o que você tira por mês ÷ (horas por dia × dias por semana × 4).`,
+ `Hora da equipe = salário médio ÷ 220 horas (divisor da CLT para 44 h por semana), sem encargos.`,
+ `Cada interrupção: ${num(n("aInt"),0)} min do assunto + ${FOCO} min para voltar ao foco. A pesquisa de Gloria Mark (Universidade da Califórnia) mediu 23 min em média.`,
+ `Cada erro: ${num(n("aErrEq"),0)} min da equipe + ${num(n("aErrDono"),0)} min seus.`,
+ `Decisões paradas: entra só o valor por mês que você mesmo escreveu para cada uma.`,
+ `Cada decisão desfeita: ${num(n("aImpH"),1)} h sua + ${num(n("aImpE"),1)} h da equipe para corrigir${n("aImpR")?` + ${brl(n("aImpR"))} de gasto`:""}.`,
+ `Mês de 4 semanas (o mês real tem 4,3). Por isso o resultado é um valor mínimo.`,
+ `As estimativas de cada pergunta podem ser ajustadas na própria pergunta.`].map(t=>`<li>${t}</li>`).join("")};
+const render=()=>{
+ const r=calc();
+ document.getElementById("tot").innerHTML=`${brl(r.t)}<small> por mês</small>`;
+ document.getElementById("mtot").textContent=brl(r.t);
+ document.getElementById("ano").textContent=brl(r.t*12);
+ document.getElementById("hrs").textContent=num(r.h,0)+" h";
+ const d=n("hd")?r.h/n("hd"):0;
+ document.getElementById("dias").textContent=num(d,1)+(d>=1&&d<2?" dia":" dias");
+ const ks=Object.keys(r.c).sort((a,b)=>r.c[b]-r.c[a]),mx=Math.max(...Object.values(r.c),1),top=ks[0];
+ document.getElementById("bars").innerHTML=ks.map(k=>`<div class="bar${k===top&&r.t>0?" top":""}"><span>${L[k][0]}</span><span class="v">${brl(r.c[k])}</span><div class="t"><i style="width:${(r.c[k]/mx*100).toFixed(1)}%"></i></div></div>`).join("");
+ const x=L[top],pc=r.t?Math.round(r.c[top]/r.t*100):0;
+ const tot=n("hd")*r.W,warn=tot&&r.h>tot?`<p class="go">Atenção: as horas perdidas (${num(r.h,0)} h) passaram das horas que você trabalha no mês (${num(tot,0)} h). Revise as respostas: provavelmente algum tempo foi contado duas vezes.</p>`:"";
+ document.getElementById("diag").innerHTML=warn+(r.t>0?`<h3>Seu maior vazamento: ${x[0].toLowerCase()}</h3><p>São ${pc}% de tudo o que você perde: ${brl(r.c[top])} por mês.</p><p class="go">Comece pelo pilar ${x[1]}, no ${x[2]} do Desafio. ${x[3]}</p>`:`<h3>Seu diagnóstico aparece aqui</h3><p>Responda as perguntas. A cada resposta, a conta se atualiza.</p>`);
+ const pl=document.getElementById("plan");
+ if(r.t>0){
+  const g=(p,t)=>`<div class="goal"><span>${t}</span><b>${brl(r.t*p)}<small style="font:600 14px Barlow,sans-serif;color:#b9b49f"> por mês</small></b><small>${num(r.h*p,0)} horas suas de volta por mês · ${brl(r.t*p*12)} em 1 ano</small><div class="t"><i style="width:${p*100}%"></i></div></div>`;
+  pl.hidden=false;
+  pl.innerHTML=`<h3>Agora transforme essas ${num(r.h,0)} horas em dinheiro</h3>
+  <p>Nos 7 dias do Desafio Empresário de Elite você aplica o Plano 3C (Conduta, Contingência e Comando) para tirar esse tempo da operação e levar para a parte estratégica: a que traz dinheiro para a empresa.</p>
+  ${g(.3,"Meta do Desafio de 7 dias: reduzir pelo menos 30%")}
+  ${g(.5,"Meta com o Plano 3C ao longo do tempo: mais de 50%")}
+  <p class="uh">Onde usar o tempo de volta</p>
+  <ul class="uses"><li>Ajustar preços com lógica e avaliar a margem por produto e cliente</li><li>Criar previsibilidade de vendas</li><li>Fortalecer o relacionamento com os clientes-chave</li><li>Pensar no médio e no longo prazo da empresa</li></ul>
+  <p class="disc">Os 30% e os 50% são metas do método, não garantia: o resultado depende de quanto cada empresa aplica o Plano 3C.</p>`;
+ }else{pl.hidden=true;pl.innerHTML=""}
+ how();save();
+};
+const upd=()=>{document.getElementById("x").innerHTML=box(Q[i].k)};
+const go=to=>{i=to;draw();render();const f=document.getElementById(Q[i].list?"t-1":"f-"+Q[i].k);if(f&&window.innerWidth>820)f.focus({preventScroll:true})};
+card.addEventListener("input",e=>{const t=e.target.dataset.t;if(t){v[t]=e.target.value.slice(0,80);upd();save();return}const k=e.target.dataset.k;if(!k)return;v[k]=parse(e.target.value);document.getElementById("e").textContent="";upd();render()});
+card.addEventListener("focusout",e=>{const k=e.target.dataset.k;if(k&&e.target.tagName==="INPUT"&&k in D&&v[k]===""){v[k]=0;e.target.value=0;upd();render()}});
+card.addEventListener("keydown",e=>{if(e.key==="Enter"&&e.target.dataset.k)document.getElementById("next").click()});
+card.addEventListener("click",e=>{
+ const b=e.target.closest("button");if(!b)return;const q=Q[i];
+ if(b.dataset.d){const k=b.dataset.k;v[k]=Math.max(0,n(k)+Number(b.dataset.d)*ST[k]);document.getElementById("f-"+k).value=v[k];upd();render()}
+ else if(b.id==="back"&&i)go(i-1);
+ else if(b.id==="next"){
+  if(q.req&&!n(q.k)){document.getElementById("e").textContent="Preencha este número para a conta funcionar.";return}
+  if(i<Q.length-1)go(i+1);else document.getElementById("res").scrollIntoView({behavior:"smooth",block:"start"});
+ }
+});
+document.getElementById("clear").addEventListener("click",()=>{v={};go(0)});
+document.getElementById("copy").addEventListener("click",async e=>{
+ const r=calc(),top=Object.keys(r.c).sort((a,b)=>r.c[b]-r.c[a])[0];
+ const t=`O tempo que minha empresa perde custa no mínimo ${brl(r.t)} por mês (${brl(r.t*12)} em 1 ano), e são ${num(r.h,0)} horas do meu tempo. Maior vazamento: ${L[top][0].toLowerCase()}.`;
+ try{await navigator.clipboard.writeText(t);e.target.textContent="Copiado"}catch(err){e.target.textContent="Não deu para copiar"}
+ setTimeout(()=>e.target.textContent="Copiar meu resultado",2000);
+});
+draw();render();
+}
+</script>
+</body>
+</html>
