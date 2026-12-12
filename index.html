@@ -276,7 +276,7 @@ const D={};Q.forEach(q=>(q.adj||[]).forEach(a=>D[a[0]]=a[2]));
 const ST={};Q.forEach(q=>{ST[q.k]=q.st;(q.adj||[]).forEach(a=>ST[a[0]]=a[3])});DL.forEach(j=>ST["dv"+j]=500);
 const KEY="calc-dee-v6";
 let v={},i=0;
-try{const s=JSON.parse(localStorage.getItem(KEY)||"null");if(s&&s.v){v=s.v;i=Math.min(s.i|0,Q.length-1)}}catch(e){}
+/* abre sempre zerada: as respostas de uma visita anterior não voltam (o histórico para comparar continua) */
 const n=k=>(v[k]===undefined&&k in D)?D[k]:(+v[k]||0);
 const shown=k=>v[k]===undefined?(k in D?D[k]:""):v[k];
 const brl=x=>"R$ "+Math.round(x).toLocaleString("pt-BR");
