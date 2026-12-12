@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Calculadora do custo oculto</title>
-<meta name="claude:search" content="Calculadora em português que mostra quanto custa o tempo que uma empresa perde por mês com interrupções, erros e decisões paradas. Abre em branco e faz oito perguntas simples, uma por tela, com exemplo, a conta explicada e estimativas que a pessoa pode ajustar. O resultado aparece num painel escuro com o valor mínimo do mês e do ano, barras por tipo de perda e por onde começar. No fim mostra as metas de redução de 30% e 50% com o método. Vídeo de 1 minuto do Sargento explicando como funciona o Desafio, banner do Desafio no topo e uma chamada para o Desafio de R$ 67 no fim da página. Parecida com um diagnóstico empresarial passo a passo.">
+<meta name="claude:search" content="Calculadora em português que mostra quanto custa o tempo que uma empresa perde por mês com interrupções, erros e decisões paradas. Abre em branco e faz oito perguntas simples, uma por tela, com exemplo, a conta explicada e estimativas que a pessoa pode ajustar. O resultado aparece num painel escuro com o valor mínimo do mês e do ano, barras por tipo de perda e por onde começar. No fim mostra as metas de redução de 30% e 50% com o método. Abre direto na calculadora com a pergunta "Quanto você está perdendo hoje na sua empresa?"; depois do resultado vem o vídeo do Sargento explicando o Desafio, o banner e uma chamada para o Desafio de R$ 67 no fim da página. Parecida com um diagnóstico empresarial passo a passo.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@600;700;800&family=Barlow:wght@400;500;600&display=swap" rel="stylesheet">
 <style>
@@ -163,6 +163,8 @@ details li{margin:4px 0}
 .go svg{animation:bob 1.4s ease-in-out infinite}
 @keyframes bob{50%{transform:translateY(8px)}}
 @media (prefers-reduced-motion:reduce){.go svg{animation:none}}
+.kick{margin:0 0 6px;color:var(--gold);font:700 14px Barlow,sans-serif;letter-spacing:.08em;text-transform:uppercase}
+.hv.dep{margin-top:clamp(28px,4vw,48px)}
 </style>
 <!-- Meta Pixel: Desafio Empresário de Elite -->
 <script>!function(f,b,e,v,n,t,s){if(f.fbq)return;n=f.fbq=function(){n.callMethod?n.callMethod.apply(n,arguments):n.queue.push(arguments)};if(!f._fbq)f._fbq=n;n.push=n;n.loaded=!0;n.version='2.0';n.queue=[];t=b.createElement(e);t.async=!0;t.src=v;s=b.getElementsByTagName(e)[0];s.parentNode.insertBefore(t,s)}(window,document,'script','https://connect.facebook.net/en_US/fbevents.js');fbq('init','1670552701203360');fbq('track','PageView');</script>
@@ -170,18 +172,9 @@ details li{margin:4px 0}
 </head>
 <body>
 <div class="wrap">
-<a class="topo" href="#desafio"><img src="banner-dee.jpg" width="874" height="296" alt="Desafio Empresários de Elite, com o Sargento Bittencourt"></a>
-<div class="hv">
-<p class="k">Veja como funciona o Desafio Empresário de Elite</p>
-<video id="vdee" controls playsinline preload="metadata" poster="video-como-funciona.jpg" width="1280" height="720"><source src="video-como-funciona.mp4" type="video/mp4"></video>
-</div>
-<a class="go" href="#card">
-<b>Comece agora: faça a calculadora aqui embaixo, <em>de graça</em></b>
-<span>É o primeiro passo do Desafio. 8 perguntas rápidas e você vê na hora quanto a sua empresa perde por mês.</span>
-<svg width="44" height="44" viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M11 4h2v12.2l4.6-4.6 1.4 1.4-7 7-7-7 1.4-1.4 4.6 4.6z"/></svg>
-</a>
-<h1>Quanto custa o tempo que sua empresa perde por mês</h1>
-<p class="lead">8 perguntas rápidas sobre a sua rotina. O resultado soma o valor do tempo seu e da equipe que vai embora e o que as decisões paradas custam, com os números que você mesmo der. A maior parte não é dinheiro saindo do caixa: é dinheiro que deixa de entrar.</p>
+<p class="kick">Diagnóstico grátis · Desafio Empresário de Elite</p>
+<h1>Quanto você está perdendo hoje na sua empresa?</h1>
+<p class="lead">Descubra agora, de graça. São 8 perguntas rápidas sobre a sua rotina e você vê na hora quanto dinheiro vai embora por mês, com os números que você mesmo der.</p>
 <div class="grid">
 <section class="card" id="card" aria-live="polite"></section>
 <aside class="res" id="res">
@@ -203,7 +196,12 @@ details li{margin:4px 0}
 <details><summary>Como a conta é feita</summary><ul id="how"></ul></details>
 </aside>
 </div>
+<div class="hv dep">
+<p class="k">Agora veja como o Desafio fecha esse vazamento</p>
+<video id="vdee" controls playsinline preload="metadata" poster="video-como-funciona.jpg" width="1280" height="720"><source src="video-como-funciona.mp4" type="video/mp4"></video>
+</div>
 <section class="dee" id="desafio" aria-labelledby="dee-t">
+<img src="banner-dee.jpg" width="874" height="296" alt="Desafio Empresários de Elite, com o Sargento Bittencourt">
 <div class="in2">
 <div>
 <p class="k">Desafio Empresário de Elite</p>
