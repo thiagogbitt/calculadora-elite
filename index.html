@@ -242,20 +242,20 @@ details li{margin:4px 0}
 </div>
 </section>
 </div>
-<div class="mini"><span>Custo por mês</span><b id="mtot">R$ 0</b></div>
+<div class="mini"><span id="mlbl">Custo por mês</span><b id="mtot">R$ 0</b></div>
 <script>
 {
 /* Estimativas: cada uma é um campo que o empresário pode ajustar. Valores de partida = os da planilha original do Desafio. */
 const Q=[
- {k:"sal",g:"Sua hora",q:"Quanto você tira por mês da empresa?",why:"É com isso que descobrimos quanto vale uma hora sua. Some pró-labore e retiradas. Se você não tira um valor fixo, coloque quanto teria de pagar a um gerente para fazer o que você faz.",u:"R$",st:1000,ex:"Exemplo: R$ 15.000. Pode digitar 15000, 15.000 ou 15 mil.",req:1},
- {k:"hd",g:"Sua hora",q:"Quantas horas por dia você trabalha?",why:"Junto com o valor anterior, vira o preço da sua hora. Conte também o tempo no celular resolvendo coisa da empresa.",u:"horas",st:1,ex:"Exemplo: 10 horas.",req:1,
-  adj:[["aDias","Dias que você trabalha por semana",5,1,"dias"]]},
- {k:"eq",g:"Sua equipe",q:"Qual o salário médio da sua equipe?",why:"Sem contar você. Quando alguém da equipe para ou erra, esse tempo também custa.",u:"R$",st:100,ex:"Exemplo: R$ 2.500.",req:1},
  {k:"int",g:"Onde vaza",q:"Quantas vezes por dia alguém interrompe você para uma decisão simples?",why:"Pessoalmente, por WhatsApp ou ligação: \"Posso fazer?\", \"Como resolvo?\", \"Onde está?\". A interrupção não custa só o tempo da pergunta. Uma pesquisa da Universidade da Califórnia (Gloria Mark) mediu que quem é interrompido leva em média 23 minutos para voltar à tarefa que fazia. Aqui usamos 20 minutos, por baixo.",u:"vezes",st:1,ex:"Exemplo: 6 vezes por dia.",
   adj:[["aInt","Minutos que cada interrupção toma",15,5,"min"]]},
  {k:"op",g:"Onde vaza",q:"Fora essas interrupções, quantas horas por semana você gasta resolvendo problemas que a equipe deveria resolver?",why:"Cliente reclamando, entrega atrasada, máquina parada: o que tem dono, mas cai em você. Não conte de novo o tempo das interrupções da pergunta anterior.",u:"horas",st:1,ex:"Exemplo: 5 horas por semana."},
  {k:"err",g:"Onde vaza",q:"Quantas vezes por semana algo sai errado ou precisa ser refeito?",why:"Pedido errado, entrega trocada, cobrança errada, serviço refeito: erro por falta de clareza, porque ninguém sabia quem fazia, como ou quando. Conte só o tempo de corrigir o erro, sem repetir o que já entrou nas perguntas anteriores.",u:"vezes",st:1,ex:"Exemplo: 4 vezes por semana.",
   adj:[["aErrEq","Minutos da equipe para corrigir cada erro",40,5,"min"],["aErrDono","Minutos seus em cada erro",15,5,"min"]]},
+ {k:"sal",g:"Sua hora",q:"Quanto você tira por mês da empresa?",why:"É com isso que descobrimos quanto vale uma hora sua. Some pró-labore e retiradas. Se você não tira um valor fixo, coloque quanto teria de pagar a um gerente para fazer o que você faz.",u:"R$",st:1000,ex:"Exemplo: R$ 15.000. Pode digitar 15000, 15.000 ou 15 mil.",req:1},
+ {k:"hd",g:"Sua hora",q:"Quantas horas por dia você trabalha?",why:"Junto com o valor anterior, vira o preço da sua hora. Conte também o tempo no celular resolvendo coisa da empresa.",u:"horas",st:1,ex:"Exemplo: 10 horas.",req:1,
+  adj:[["aDias","Dias que você trabalha por semana",5,1,"dias"]]},
+ {k:"eq",g:"Sua equipe",q:"Qual o salário médio da sua equipe?",why:"Sem contar você. Quando alguém da equipe para ou erra, esse tempo também custa.",u:"R$",st:100,ex:"Exemplo: R$ 2.500.",req:1},
  {k:"adi",g:"Onde vaza",list:1,q:"Que decisões importantes estão paradas esperando você?",why:"Escreva até 3 e quanto cada uma custa por mês enquanto não sai. Só você sabe esse número, então a calculadora não chuta nada aqui. Se nenhuma estiver parada, deixe em branco e siga.",ex:"Como estimar: reajuste de preço adiado = o que deixa de entrar por mês sem o reajuste. Funcionário que não rende e você não substitui = a parte do salário que não volta em trabalho. Fornecedor ruim que você não troca = o que ele faz você perder por mês."},
  {k:"imp",g:"Onde vaza",q:"Neste mês, quantas vezes você precisou voltar atrás numa decisão e corrigir?",why:"Decisão tomada com pressa ou cansado que depois teve de ser desfeita: pedido mudado, ordem cancelada, acordo refeito. Conte só as que deram trabalho para corrigir.",u:"vezes",st:1,ex:"Exemplo: 2 vezes.",
   adj:[["aImpH","Horas suas para corrigir cada uma",1,1,"h"],["aImpE","Horas da equipe para corrigir cada uma",1,1,"h"],["aImpR","Gasto em dinheiro para corrigir cada uma (frete, multa, material perdido). Se não teve, deixe 0",0,50,"R$"]]}
@@ -332,7 +332,7 @@ const how=()=>{const r=calc();document.getElementById("how").innerHTML=[
 const render=()=>{
  const r=calc();
  document.getElementById("tot").innerHTML=`${brl(r.t)}<small> por mês</small>`;
- document.getElementById("mtot").textContent=brl(r.t);
+ {const zero=!(r.t>0)&&r.h>0;document.getElementById("mtot").textContent=zero?num(r.h,0)+" h":brl(r.t);document.getElementById("mlbl").textContent=zero?"Horas suas perdidas por mês":"Custo por mês"}
  document.getElementById("ano").textContent=brl(r.t*12);
  document.getElementById("hrs").textContent=num(r.h,0)+" h";
  const d=n("hd")?r.h/n("hd"):0;
