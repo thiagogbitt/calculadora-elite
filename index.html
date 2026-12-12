@@ -153,6 +153,16 @@ details li{margin:4px 0}
 .vid{padding:0 clamp(20px,3vw,36px) clamp(20px,3vw,36px)}
 .vid p{margin:0 0 10px;color:#d9b45a;font:800 24px/1.1 "Barlow Condensed",sans-serif}
 .vid video{display:block;width:100%;height:auto;border-radius:12px;background:#000;aspect-ratio:16/9}
+.hv{max-width:860px;margin:0 auto 6px}
+.hv .k{margin:0 0 8px;font:800 clamp(22px,3vw,30px)/1.1 "Barlow Condensed",sans-serif;text-align:center}
+.hv video{display:block;width:100%;height:auto;border-radius:14px;background:#000;aspect-ratio:16/9}
+.go{display:flex;flex-direction:column;align-items:center;gap:6px;margin:18px auto 22px;text-align:center;text-decoration:none;color:var(--ink);max-width:640px}
+.go b{font:800 clamp(26px,3.6vw,38px)/1.05 "Barlow Condensed",sans-serif;text-wrap:balance}
+.go b em{font-style:normal;color:var(--bg);background:var(--gold);padding:0 .25em;border-radius:6px}
+.go span{color:var(--mut);font-size:16px}
+.go svg{animation:bob 1.4s ease-in-out infinite}
+@keyframes bob{50%{transform:translateY(8px)}}
+@media (prefers-reduced-motion:reduce){.go svg{animation:none}}
 </style>
 <!-- Meta Pixel: Desafio Empresário de Elite -->
 <script>!function(f,b,e,v,n,t,s){if(f.fbq)return;n=f.fbq=function(){n.callMethod?n.callMethod.apply(n,arguments):n.queue.push(arguments)};if(!f._fbq)f._fbq=n;n.push=n;n.loaded=!0;n.version='2.0';n.queue=[];t=b.createElement(e);t.async=!0;t.src=v;s=b.getElementsByTagName(e)[0];s.parentNode.insertBefore(t,s)}(window,document,'script','https://connect.facebook.net/en_US/fbevents.js');fbq('init','1670552701203360');fbq('track','PageView');</script>
@@ -161,6 +171,15 @@ details li{margin:4px 0}
 <body>
 <div class="wrap">
 <a class="topo" href="#desafio"><img src="banner-dee.jpg" width="874" height="296" alt="Desafio Empresários de Elite, com o Sargento Bittencourt"></a>
+<div class="hv">
+<p class="k">Veja como funciona o Desafio Empresário de Elite</p>
+<video id="vdee" controls playsinline preload="metadata" poster="video-como-funciona.jpg" width="1280" height="720"><source src="video-como-funciona.mp4" type="video/mp4"></video>
+</div>
+<a class="go" href="#card">
+<b>Comece agora: faça a calculadora aqui embaixo, <em>de graça</em></b>
+<span>É o primeiro passo do Desafio. 8 perguntas rápidas e você vê na hora quanto a sua empresa perde por mês.</span>
+<svg width="44" height="44" viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M11 4h2v12.2l4.6-4.6 1.4 1.4-7 7-7-7 1.4-1.4 4.6 4.6z"/></svg>
+</a>
 <h1>Quanto custa o tempo que sua empresa perde por mês</h1>
 <p class="lead">8 perguntas rápidas sobre a sua rotina. O resultado soma o valor do tempo seu e da equipe que vai embora e o que as decisões paradas custam, com os números que você mesmo der. A maior parte não é dinheiro saindo do caixa: é dinheiro que deixa de entrar.</p>
 <div class="grid">
@@ -197,10 +216,6 @@ details li{margin:4px 0}
 <a class="cta g" href="https://checkout.pagtrust.com.br/ck52783028?funnel=fn1be0f57e" target="_blank" rel="noopener">Entrar no Desafio por R$ 67</a>
 <small class="s">Pagamento pela PagTrust.</small>
 </div>
-</div>
-<div class="vid">
-<p>Veja como funciona o Desafio</p>
-<video id="vdee" controls playsinline preload="none" poster="video-como-funciona.jpg" width="1280" height="720"><source src="video-como-funciona.mp4" type="video/mp4"></video>
 </div>
 <div class="locks">
 <article class="lk">
