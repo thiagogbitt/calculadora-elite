@@ -122,6 +122,9 @@ details li{margin:4px 0}
 .in.sm input{height:42px;font-size:20px;width:5ch}
 @media (max-width:480px){.arow{grid-template-columns:minmax(0,1fr)}}
 </style>
+<!-- Meta Pixel: Desafio Empresário de Elite -->
+<script>!function(f,b,e,v,n,t,s){if(f.fbq)return;n=f.fbq=function(){n.callMethod?n.callMethod.apply(n,arguments):n.queue.push(arguments)};if(!f._fbq)f._fbq=n;n.push=n;n.loaded=!0;n.version='2.0';n.queue=[];t=b.createElement(e);t.async=!0;t.src=v;s=b.getElementsByTagName(e)[0];s.parentNode.insertBefore(t,s)}(window,document,'script','https://connect.facebook.net/en_US/fbevents.js');fbq('init','1670552701203360');fbq('track','PageView');</script>
+<noscript><img height="1" width="1" style="display:none" src="https://www.facebook.com/tr?id=1670552701203360&ev=PageView&noscript=1"/></noscript>
 </head>
 <body>
 <div class="wrap">
@@ -275,6 +278,7 @@ const render=()=>{
   (dif>0?`<p class="dn">Você reduziu ${pcd}%: ${brl(dif)} por mês</p><p>São ${num(f.h-r.h,0)} horas suas de volta todo mês. Conte para o Sargento como chegou aqui.</p><a class="cta g" href="https://wa.me/5569981279266?text=${encodeURIComponent(`Sargento, refiz a Calculadora do Custo Oculto: minha empresa perdia ${brl(f.t)} por mês (${f.d}) e agora perde ${brl(r.t)}. Reduzi ${pcd}%, ${num(f.h-r.h,0)} horas minhas por mês.`)}" target="_blank" rel="noopener">Mandar meu resultado para o Sargento</a>`
   :`<p>Ainda sem redução em relação ao primeiro diagnóstico. Aplique o pilar ${x[1]} e refaça daqui a 7 dias.</p>`);
  }else{ev.hidden=true;ev.innerHTML=""}
+ if(r.t>0&&!window._lead){window._lead=1;window.fbq&&fbq("track","Lead",{content_name:"Calculadora do custo oculto",value:Math.round(r.t),currency:"BRL"})}
  how();save();
 };
 const upd=()=>{document.getElementById("x").innerHTML=box(Q[i].k)};
@@ -304,5 +308,6 @@ document.getElementById("copy").addEventListener("click",async e=>{
 draw();render();
 }
 </script>
+<script>document.addEventListener("click",e=>{const a=e.target.closest("a[href*='checkout.pagtrust']");if(a&&window.fbq)fbq("track","InitiateCheckout",{content_name:"Desafio Empresário de Elite",value:67,currency:"BRL"})});</script>
 </body>
 </html>
