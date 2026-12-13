@@ -372,8 +372,8 @@ const render=()=>{
  how();save();
 };
 const upd=()=>{document.getElementById("x").innerHTML=box(Q[i].k)};
-const sent={};const tk=(ev,o)=>{const id=ev+(o&&o.pergunta||"");if(sent[id]||!window.fbq)return;sent[id]=1;fbq("trackCustom",ev,o||{})};const go=to=>{if(to>i)tk("CalcPergunta",{pergunta:i+1,tema:Q[i].k});i=to;draw();render();const f=document.getElementById(Q[i].list?"t-1":"f-"+Q[i].k);if(f&&window.innerWidth>820)f.focus({preventScroll:true})};
-card.addEventListener("input",e=>{tk("CalcInicio");if(i===Q.length-1)tk("CalcPergunta",{pergunta:Q.length,tema:Q[i].k});const t=e.target.dataset.t;if(t){v[t]=e.target.value.slice(0,80);upd();save();return}const k=e.target.dataset.k;if(!k)return;v[k]=parse(e.target.value);document.getElementById("e").textContent="";upd();render()});
+const sent={};const tk=(ev,o)=>{const id=ev+(o&&o.pergunta||"");if(sent[id]||!window.fbq)return;sent[id]=1;fbq("trackCustom",ev,o||{})};const go=to=>{if(to>i)tk("CalcP"+(i+1),{pergunta:i+1,tema:Q[i].k});i=to;draw();render();const f=document.getElementById(Q[i].list?"t-1":"f-"+Q[i].k);if(f&&window.innerWidth>820)f.focus({preventScroll:true})};
+card.addEventListener("input",e=>{tk("CalcInicio");if(i===Q.length-1)tk("CalcP"+Q.length,{pergunta:Q.length,tema:Q[i].k});const t=e.target.dataset.t;if(t){v[t]=e.target.value.slice(0,80);upd();save();return}const k=e.target.dataset.k;if(!k)return;v[k]=parse(e.target.value);document.getElementById("e").textContent="";upd();render()});
 card.addEventListener("focusout",e=>{const k=e.target.dataset.k;if(k&&e.target.tagName==="INPUT"&&k in D&&v[k]===""){v[k]=0;e.target.value=0;upd();render()}});
 card.addEventListener("keydown",e=>{if(e.key==="Enter"&&e.target.dataset.k)document.getElementById("next").click()});
 card.addEventListener("click",e=>{if(e.target.closest("button"))tk("CalcInicio");
