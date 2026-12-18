@@ -4,11 +4,11 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Calculadora do custo oculto</title>
-<meta name="claude:search" content="Calculadora em português que mostra quanto custa o tempo que uma empresa perde por mês com interrupções, erros e decisões paradas. Abre em branco e faz oito perguntas simples, uma por tela, com exemplo, a conta explicada e estimativas que a pessoa pode ajustar. O resultado aparece num painel escuro com o valor mínimo do mês e do ano, barras por tipo de perda e por onde começar. No fim mostra as metas de redução de 30% e 50% com o método. Abre com a chamada Você tem uma equipe? e a escolha entre dono (8 perguntas, conta em dinheiro) e líder (5 perguntas, conta só de tempo), com os ganhos de cada um; o resultado mostra o valor da hora do dono, a perda do mês e a meta de recuperação; depois dele vem o vídeo do Sargento explicando o Desafio, o banner e uma chamada para o Desafio de R$ 67 no fim da página. Parecida com um diagnóstico empresarial passo a passo.">
+<meta name="claude:search" content="Calculadora em português que mostra quanto custa o tempo que uma empresa perde por mês com interrupções, erros e decisões paradas. Abre em branco e faz oito perguntas simples, uma por tela, com exemplo, a conta explicada e estimativas que a pessoa pode ajustar. O resultado aparece num painel escuro com o valor mínimo do mês e do ano, barras por tipo de perda e por onde começar. No fim mostra as metas de redução de 30% e 50% com o método. Abre com a chamada Você tem uma equipe? e a escolha entre dono (8 perguntas, conta de tempo e dinheiro) e líder (5 perguntas, conta só de tempo), com os ganhos de cada um; o resultado mostra o valor da hora do dono, a perda do mês e a meta de recuperação; depois dele vem o vídeo do Sargento explicando o Desafio, o banner e uma chamada para o Desafio de R$ 67 no fim da página. Parecida com um diagnóstico empresarial passo a passo.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@600;700;800&family=Barlow:wght@400;500;600&display=swap" rel="stylesheet">
 <style>
-/* VOICE work: diagnóstico de dinheiro para o dono, direto e calmo, uma coisa de cada vez
+/* VOICE work: diagnóstico de tempo e dinheiro para o dono, direto e calmo, uma coisa de cada vez
    IDEA o relatório de missão: cada pergunta é um item do checklist, o painel é a conta do prejuízo
    PICTURE o prejuízo do mês em número gigante, crescendo a cada resposta, com as barras de cada vazamento
    COLOUR fundo areia claro (noite: oliva quase preto), painel oliva escuro, dourado para o caminho, vermelho só para perda
@@ -49,6 +49,7 @@ button:focus-visible{outline:3px solid var(--gold);outline-offset:2px}
 .res{position:sticky;top:16px;background:#151a12;color:#ece6d6;border-radius:16px;padding:clamp(20px,2.6vw,30px)}
 .res .lbl{color:#b9b49f;font-size:15px;margin:0}
 .big{font-size:clamp(52px,7vw,80px);font-weight:800;line-height:1;color:#ff6b5e;white-space:nowrap;margin:6px 0 2px;font-variant-numeric:tabular-nums}
+.big .mh{display:block;font-size:.5em;line-height:1.1;margin-top:6px;color:#d9b45a}
 .big small{font-size:.36em;color:#b9b49f;font-weight:600}
 .kp{display:grid;grid-template-columns:repeat(auto-fit,minmax(8.5em,1fr));gap:10px;margin:16px 0 20px}
 .kp div{border:1px solid #2e3528;border-radius:10px;padding:10px 12px}
@@ -222,10 +223,10 @@ body:not(.lider) .so-l,body.lider .so-d{display:none!important}
 <div class="esc" id="esc">
 <article class="op" id="op-dono">
 <h2>Sou dono da empresa</h2>
-<p class="q">Sua conta é em dinheiro.</p>
+<p class="q">Sua conta é de tempo e dinheiro.</p>
 <p class="gh">O que você ganha</p>
-<ul><li><b>Na conta grátis:</b> descobre quanto vale a sua hora e quanto a empresa perde por mês</li><li><b>No Desafio:</b> aprende a tirar de cima de você o que a equipe pode resolver</li><li><b>Com isso:</b> tem tempo para cuidar do que traz dinheiro: preço, vendas e clientes</li></ul>
-<button class="cta g" type="button" data-perfil="dono">Calcular meu dinheiro</button>
+<ul><li><b>Na conta grátis:</b> descobre quantas horas e quanto dinheiro escapam por mês, sem aparecer em nenhuma conta</li><li><b>No Desafio:</b> aprende a tirar de cima de você o que a equipe pode resolver</li><li><b>Com isso:</b> imagine o que dá para fazer com mais horas sobrando e com o dinheiro oculto que deixa de sair</li></ul>
+<button class="cta g" type="button" data-perfil="dono">Calcular meu tempo e dinheiro</button>
 <p class="free">8 perguntas. Grátis.</p>
 </article>
 <article class="op" id="op-lider">
@@ -239,7 +240,7 @@ body:not(.lider) .so-l,body.lider .so-d{display:none!important}
 </div>
 <div class="como">
 <h2>Como funciona</h2>
-<ol><li><b>Responda</b> às perguntas sobre a sua rotina, tocando nos números.</li><li><b>Veja o resultado</b> na hora: em dinheiro para o dono, em horas para o líder, e por onde mais escapa.</li><li><b>Decida o próximo passo.</b> Se quiser resolver, o Desafio Empresário de Elite mostra como em 7 dias, por R$ 67. A calculadora é grátis de qualquer jeito.</li></ol>
+<ol><li><b>Responda</b> às perguntas sobre a sua rotina, tocando nos números.</li><li><b>Veja o resultado</b> na hora: em horas e dinheiro para o dono, só em horas para o líder, e por onde mais escapa.</li><li><b>Decida o próximo passo.</b> Se quiser resolver, o Desafio Empresário de Elite mostra como em 7 dias, por R$ 67. A calculadora é grátis de qualquer jeito.</li></ol>
 </div>
 </section>
 <div class="grid">
@@ -458,7 +459,7 @@ const render=()=>{
  if(lid())return renderL();
  const r=calc();
  document.getElementById("lbl").textContent="Quanto você perde por mês";
- document.getElementById("tot").innerHTML=`${brl(r.t)}<small> por mês</small>`;
+ document.getElementById("tot").innerHTML=`${brl(r.t)}<small> por mês</small>${r.h>0?`<span class="mh">+ ${num(r.h,0)} h do seu tempo</span>`:""}`;
  {const zero=!(r.t>0)&&r.h>0;document.getElementById("mtot").textContent=zero?num(r.h,0)+" h":brl(r.t);document.getElementById("mlbl").textContent=zero?"Horas suas perdidas por mês":"Custo por mês"}
  {const a=document.getElementById("vh"),b=document.getElementById("rec");a.hidden=!(r.H>0);a.innerHTML=`Sua hora vale <b>${brl(r.H)}</b>`;b.hidden=!(r.t>0);b.innerHTML=`Meta do Desafio: recuperar pelo menos 30%, ou <b>${brl(r.t*.3)} por mês</b><small>É uma meta, não uma garantia: depende de quanto você aplica.</small>`}
  document.getElementById("ano").textContent=brl(r.t*12);
@@ -474,11 +475,12 @@ const render=()=>{
  if(r.t>0){
   const g=(p,t)=>`<div class="goal"><span>${t}</span><b>${brl(r.t*p)}<small style="font:600 14px Barlow,sans-serif;color:#b9b49f"> por mês</small></b><small>${num(r.h*p,0)} horas suas de volta por mês · ${brl(r.t*p*12)} em 1 ano</small><div class="t"><i style="width:${p*100}%"></i></div></div>`;
   pl.hidden=false;
-  pl.innerHTML=`<h3>Agora transforme essas ${num(r.h,0)} horas em dinheiro</h3>
+  pl.innerHTML=`<h3>Imagine o que você faria com mais horas sobrando e com o dinheiro oculto que deixa de sair</h3>
+  <p>Hoje são ${num(r.h,0)} horas suas e ${brl(r.t)} por mês que vão embora sem aparecer em nenhuma conta.</p>
   <p>Nos 7 dias do Desafio Empresário de Elite você aplica o Plano 3C (Conduta, Contingência e Comando) para tirar esse tempo da operação e levar para a parte estratégica: a que traz dinheiro para a empresa.</p>
   ${g(.3,"Meta do Desafio de 7 dias: reduzir pelo menos 30%")}
   ${g(.5,"Meta com o Plano 3C ao longo do tempo: mais de 50%")}
-  <p class="uh">Onde usar o tempo de volta</p>
+  <p class="uh">O que cabe nesse tempo e nesse dinheiro</p>
   <ul class="uses"><li>Ajustar preços com lógica e avaliar a margem por produto e cliente</li><li>Criar previsibilidade de vendas</li><li>Fortalecer o relacionamento com os clientes-chave</li><li>Pensar no médio e no longo prazo da empresa</li></ul>
   <p class="disc">Os 30% e os 50% são metas do método, não garantia: o resultado depende de quanto cada empresa aplica o Plano 3C.</p>`;
  }else{pl.hidden=true;pl.innerHTML=""}
