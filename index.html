@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Calculadora do custo oculto</title>
-<meta name="claude:search" content="Calculadora em português que mostra quanto custa o tempo que uma empresa perde por mês com interrupções, erros e decisões paradas. Abre em branco e faz oito perguntas simples, uma por tela, com exemplo, a conta explicada e estimativas que a pessoa pode ajustar. O resultado aparece num painel escuro com o valor mínimo do mês e do ano, barras por tipo de perda e por onde começar. No fim mostra as metas de redução de 30% e 50% com o método. Abre direto na calculadora com a pergunta "Quanto você está perdendo hoje na sua empresa?"; depois do resultado vem o vídeo do Sargento explicando o Desafio, o banner e uma chamada para o Desafio de R$ 67 no fim da página. Parecida com um diagnóstico empresarial passo a passo.">
+<meta name="claude:search" content="Calculadora em português que mostra quanto custa o tempo que uma empresa perde por mês com interrupções, erros e decisões paradas. Abre em branco e faz oito perguntas simples, uma por tela, com exemplo, a conta explicada e estimativas que a pessoa pode ajustar. O resultado aparece num painel escuro com o valor mínimo do mês e do ano, barras por tipo de perda e por onde começar. No fim mostra as metas de redução de 30% e 50% com o método. Abre com a chamada Você tem uma equipe? e um botão que leva à pergunta 1; o resultado mostra o valor da hora do dono, a perda do mês e a meta de recuperação; depois dele vem o vídeo do Sargento explicando o Desafio, o banner e uma chamada para o Desafio de R$ 67 no fim da página. Parecida com um diagnóstico empresarial passo a passo.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@600;700;800&family=Barlow:wght@400;500;600&display=swap" rel="stylesheet">
 <style>
@@ -163,6 +163,22 @@ details li{margin:4px 0}
 .go svg{animation:bob 1.4s ease-in-out infinite}
 @keyframes bob{50%{transform:translateY(8px)}}
 @media (prefers-reduced-motion:reduce){.go svg{animation:none}}
+.pre .grid,.pre .mini,.pre .hv,.pre .dee{display:none}
+body:not(.pre) .abre{display:none}
+.abre{max-width:680px;padding:clamp(12px,5vh,64px) 0}
+.abre h1{font-size:clamp(46px,8vw,80px);line-height:1;margin:0 0 14px}
+.abre .sub{margin:0 0 26px;font-size:clamp(21px,2.6vw,27px);line-height:1.35;text-wrap:balance}
+.abre .cta.g{max-width:420px;min-height:64px;font-size:20px;background:var(--gold);color:var(--bg)}
+.free{margin:12px 0 0;color:var(--mut)}
+.vh{margin:0 0 14px;padding:0 0 14px;border-bottom:1px solid #2e3528;font-size:17px}
+.vh b,.rec b{font:800 28px/1 "Barlow Condensed",sans-serif;white-space:nowrap}
+.vh b{color:#d9b45a}
+.rec{margin:14px 0 0;font-size:17px}
+.rec b{color:#7ddc8f}
+.rec small{display:block;color:#b9b49f;font-size:13px;margin-top:2px}
+.vh[hidden],.rec[hidden]{display:none}
+.efe{margin:0 0 14px;padding-left:20px;font-size:15px}
+.efe li{margin:6px 0}
 .kick{margin:0 0 6px;color:var(--gold);font:700 14px Barlow,sans-serif;letter-spacing:.08em;text-transform:uppercase}
 .hv.dep{margin-top:clamp(28px,4vw,48px)}
 .chips{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:8px;margin:14px 0 6px}
@@ -179,16 +195,23 @@ details li{margin:4px 0}
 <script>!function(f,b,e,v,n,t,s){if(f.fbq)return;n=f.fbq=function(){n.callMethod?n.callMethod.apply(n,arguments):n.queue.push(arguments)};if(!f._fbq)f._fbq=n;n.push=n;n.loaded=!0;n.version='2.0';n.queue=[];t=b.createElement(e);t.async=!0;t.src=v;s=b.getElementsByTagName(e)[0];s.parentNode.insertBefore(t,s)}(window,document,'script','https://connect.facebook.net/en_US/fbevents.js');fbq('init','1670552701203360');fbq('track','PageView');</script>
 <noscript><img height="1" width="1" style="display:none" src="https://www.facebook.com/tr?id=1670552701203360&ev=PageView&noscript=1"/></noscript>
 </head>
-<body>
+<body class="pre">
 <div class="wrap">
 <p class="kick">Diagnóstico grátis · Desafio Empresário de Elite</p>
-<h1>Quanto você está perdendo hoje na sua empresa?</h1>
+<section class="abre" id="abre">
+<h1>Você tem uma equipe?</h1>
+<p class="sub">Descubra quanto vale a sua hora e quanto dinheiro você pode recuperar por mês.</p>
+<button class="cta g" type="button" id="start">Quero descobrir agora</button>
+<p class="free">8 perguntas rápidas. Acesso gratuito.</p>
+</section>
 <div class="grid">
 <section class="card" id="card" aria-live="polite"></section>
 <aside class="res" id="res">
+<p class="vh" id="vh" hidden></p>
 <p class="lbl">Quanto você perde por mês</p>
 <div class="big" id="tot">R$ 0</div>
 <p class="min">Valor mínimo: todas as contas são feitas por baixo.</p>
+<p class="rec" id="rec" hidden></p>
 <div class="kp">
 <div><b id="ano">R$ 0</b><span>em 1 ano</span></div>
 <div><b id="hrs">0 h</b><span>do seu tempo por mês</span></div>
@@ -341,6 +364,7 @@ const render=()=>{
  const r=calc();
  document.getElementById("tot").innerHTML=`${brl(r.t)}<small> por mês</small>`;
  {const zero=!(r.t>0)&&r.h>0;document.getElementById("mtot").textContent=zero?num(r.h,0)+" h":brl(r.t);document.getElementById("mlbl").textContent=zero?"Horas suas perdidas por mês":"Custo por mês"}
+ {const a=document.getElementById("vh"),b=document.getElementById("rec");a.hidden=!(r.H>0);a.innerHTML=`Sua hora vale <b>${brl(r.H)}</b>`;b.hidden=!(r.t>0);b.innerHTML=`Meta do Desafio: recuperar pelo menos 30%, ou <b>${brl(r.t*.3)} por mês</b><small>É uma meta, não uma garantia: depende de quanto você aplica.</small>`}
  document.getElementById("ano").textContent=brl(r.t*12);
  document.getElementById("hrs").textContent=num(r.h,0)+" h";
  const d=n("hd")?r.h/n("hd"):0;
@@ -367,7 +391,7 @@ const render=()=>{
   nx.hidden=false;
   nx.innerHTML=`<h3>O caminho daqui para frente</h3><ol class="seq"><li class="ok"><b>Diagnóstico</b> feito: seu maior vazamento é ${x[0].toLowerCase()}.</li><li><b>Plano 3C</b> 🔒 quem resolve cada problema: Conduta, Contingência e Comando.</li><li><b>Filtro decisório</b> 🔒 decidir só o que é seu, com critério.</li></ol><p>O Plano 3C e o Filtro decisório são liberados dentro do Desafio.</p><button class="cta l" type="button" id="snap">Guardar este diagnóstico para comparar depois</button>`;
   of.hidden=false;
-  of.innerHTML=`<h3>Quer fechar esse vazamento em 7 dias?</h3><p>No Desafio Empresário de Elite você libera o Plano 3C e o Filtro decisório e aplica os dois na sua empresa, um passo por dia, com as aulas do Sargento Bittencourt.</p><a class="cta g" href="${CK}" target="_blank" rel="noopener">Entrar no Desafio por R$ 67</a><small>Já está no Desafio? Siga para o ${x[2]}, no pilar ${x[1]}. O Plano 3C e o Filtro estão no módulo Bônus.</small>`;
+  of.innerHTML=`<h3>Agora você sabe quanto está perdendo. Em 7 dias, aprenda a recuperar.</h3><p>Quando cada um sabe o que resolver, o efeito passa por toda a empresa:</p><ul class="efe"><li><b>A equipe</b> resolve o que é dela, sem esperar por você.</li><li><b>O líder</b> para de apagar incêndio, rende mais e pensa de forma mais estratégica.</li><li><b>Você</b> volta a cuidar do que traz resultado.</li></ul><a class="cta g" href="${CK}" target="_blank" rel="noopener">Começar o Desafio por R$ 67</a><small>Já está no Desafio? Siga para o ${x[2]}, no pilar ${x[1]}. O Plano 3C e o Filtro estão no módulo Bônus.</small>`;
  }else{nx.hidden=true;of.hidden=true}
  const hs=hist();
  if(hs.length&&r.t>0&&Math.round(r.t)!==hs[0].t){const f=hs[0],dif=f.t-r.t,pcd=f.t?Math.round(dif/f.t*100):0;
@@ -405,6 +429,7 @@ document.getElementById("copy").addEventListener("click",async e=>{
  setTimeout(()=>e.target.textContent="Copiar meu resultado",2000);
 });
 draw();render();
+document.getElementById("start").addEventListener("click",()=>{tk("CalcAbertura");document.body.classList.remove("pre");window.scrollTo(0,0);const f=document.getElementById("f-int");if(f&&window.innerWidth>820)f.focus({preventScroll:true})});
 }
 </script>
 <script>(()=>{const v=document.getElementById("vdee");let p=0;v&&v.addEventListener("play",()=>{if(!p&&window.fbq){p=1;fbq("trackCustom","VideoDesafioPlay")}})})();</script>
