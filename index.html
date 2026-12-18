@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Calculadora do custo oculto</title>
-<meta name="claude:search" content="Calculadora em português que mostra quanto custa o tempo que uma empresa perde por mês com interrupções, erros e decisões paradas. Abre em branco e faz oito perguntas simples, uma por tela, com exemplo, a conta explicada e estimativas que a pessoa pode ajustar. O resultado aparece num painel escuro com o valor mínimo do mês e do ano, barras por tipo de perda e por onde começar. No fim mostra as metas de redução de 30% e 50% com o método. Abre com a chamada Você tem uma equipe? e um botão que leva à pergunta 1; o resultado mostra o valor da hora do dono, a perda do mês e a meta de recuperação; depois dele vem o vídeo do Sargento explicando o Desafio, o banner e uma chamada para o Desafio de R$ 67 no fim da página. Parecida com um diagnóstico empresarial passo a passo.">
+<meta name="claude:search" content="Calculadora em português que mostra quanto custa o tempo que uma empresa perde por mês com interrupções, erros e decisões paradas. Abre em branco e faz oito perguntas simples, uma por tela, com exemplo, a conta explicada e estimativas que a pessoa pode ajustar. O resultado aparece num painel escuro com o valor mínimo do mês e do ano, barras por tipo de perda e por onde começar. No fim mostra as metas de redução de 30% e 50% com o método. Abre com a chamada Você tem uma equipe? e a escolha entre dono (8 perguntas, conta em dinheiro) e líder (5 perguntas, conta só de tempo), com os ganhos de cada um; o resultado mostra o valor da hora do dono, a perda do mês e a meta de recuperação; depois dele vem o vídeo do Sargento explicando o Desafio, o banner e uma chamada para o Desafio de R$ 67 no fim da página. Parecida com um diagnóstico empresarial passo a passo.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@600;700;800&family=Barlow:wght@400;500;600&display=swap" rel="stylesheet">
 <style>
@@ -169,6 +169,24 @@ body:not(.pre) .abre{display:none}
 .abre h1{font-size:clamp(46px,8vw,80px);line-height:1;margin:0 0 14px}
 .abre .sub{margin:0 0 26px;font-size:clamp(21px,2.6vw,27px);line-height:1.35;text-wrap:balance}
 .abre .cta.g{max-width:420px;min-height:64px;font-size:20px;background:var(--gold);color:var(--bg)}
+.abre{max-width:980px}
+.abre h1{font-size:clamp(40px,7vw,68px);margin-bottom:8px}
+.abre .sub{margin-bottom:18px;font-size:clamp(18px,2.2vw,23px)}
+.esc{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:16px}
+.op{display:flex;flex-direction:column;background:var(--card);border:2px solid var(--line);border-radius:16px;padding:clamp(16px,2.4vw,26px)}
+.op h2{margin:0 0 2px;font-size:clamp(27px,3vw,34px)}
+.op .q{margin:0 0 10px;color:var(--mut);font-size:16px}
+.op .gh{margin:0 0 4px;font-weight:600;color:var(--gold);font-size:16px}
+.op ul{margin:0 0 16px;padding-left:20px;font-size:16px;line-height:1.4}
+.op li{margin:5px 0}
+.abre .op .cta.g{max-width:none;min-height:56px;font-size:18px;margin-top:auto}
+.op .free{margin:8px 0 0;font-size:14px;text-align:center}
+.como{margin:26px 0 0}
+.como h2{font-size:26px;margin:0 0 8px}
+.como ol{margin:0;padding-left:22px;max-width:62ch}
+.como li{margin:6px 0}
+body:not(.lider) .so-l,body.lider .so-d{display:none!important}
+@media (max-width:700px){.esc{grid-template-columns:minmax(0,1fr);gap:12px}.abre{padding:4px 0 24px}}
 .free{margin:12px 0 0;color:var(--mut)}
 .vh{margin:0 0 14px;padding:0 0 14px;border-bottom:1px solid #2e3528;font-size:17px}
 .vh b,.rec b{font:800 28px/1 "Barlow Condensed",sans-serif;white-space:nowrap}
@@ -200,20 +218,40 @@ body:not(.pre) .abre{display:none}
 <p class="kick">Diagnóstico grátis · Desafio Empresário de Elite</p>
 <section class="abre" id="abre">
 <h1>Você tem uma equipe?</h1>
-<p class="sub">Descubra quanto vale a sua hora e quanto dinheiro você pode recuperar por mês.</p>
-<button class="cta g" type="button" id="start">Quero descobrir agora</button>
-<p class="free">8 perguntas rápidas. Acesso gratuito.</p>
+<p class="sub">Escolha o seu lugar nela. A conta e o ganho mudam para cada um.</p>
+<div class="esc" id="esc">
+<article class="op" id="op-dono">
+<h2>Sou dono da empresa</h2>
+<p class="q">Sua conta é em dinheiro.</p>
+<p class="gh">O que você ganha</p>
+<ul><li><b>Na conta grátis:</b> descobre quanto vale a sua hora e quanto a empresa perde por mês</li><li><b>No Desafio:</b> aprende a tirar de cima de você o que a equipe pode resolver</li><li><b>Com isso:</b> tem tempo para cuidar do que traz dinheiro: preço, vendas e clientes</li></ul>
+<button class="cta g" type="button" data-perfil="dono">Calcular meu dinheiro</button>
+<p class="free">8 perguntas. Grátis.</p>
+</article>
+<article class="op" id="op-lider">
+<h2>Sou líder de equipe</h2>
+<p class="q">Gestor, coordenador ou supervisor. Sua conta é só de tempo.</p>
+<p class="gh">O que você ganha</p>
+<ul><li><b>Na conta grátis:</b> descobre quantas horas por semana vão para problemas dos outros</li><li><b>No Desafio:</b> aprende a montar uma equipe que anda sem perguntar tudo</li><li><b>Com isso:</b> tem tempo para planejar e levar ao chefe a solução, não o problema</li></ul>
+<button class="cta g" type="button" data-perfil="lider">Calcular meu tempo</button>
+<p class="free">5 perguntas. Nenhuma sobre dinheiro. Grátis.</p>
+</article>
+</div>
+<div class="como">
+<h2>Como funciona</h2>
+<ol><li><b>Responda</b> às perguntas sobre a sua rotina, tocando nos números.</li><li><b>Veja o resultado</b> na hora: em dinheiro para o dono, em horas para o líder, e por onde mais escapa.</li><li><b>Decida o próximo passo.</b> Se quiser resolver, o Desafio Empresário de Elite mostra como em 7 dias, por R$ 67. A calculadora é grátis de qualquer jeito.</li></ol>
+</div>
 </section>
 <div class="grid">
 <section class="card" id="card" aria-live="polite"></section>
 <aside class="res" id="res">
 <p class="vh" id="vh" hidden></p>
-<p class="lbl">Quanto você perde por mês</p>
+<p class="lbl" id="lbl">Quanto você perde por mês</p>
 <div class="big" id="tot">R$ 0</div>
-<p class="min">Valor mínimo: todas as contas são feitas por baixo.</p>
+<p class="min">Resultado mínimo: todas as contas são feitas por baixo.</p>
 <p class="rec" id="rec" hidden></p>
 <div class="kp">
-<div><b id="ano">R$ 0</b><span>em 1 ano</span></div>
+<div><b id="ano">R$ 0</b><span id="ano-l">em 1 ano</span></div>
 <div><b id="hrs">0 h</b><span>do seu tempo por mês</span></div>
 <div><b id="dias">0 dias</b><span>de trabalho seu por mês</span></div>
 </div>
@@ -223,11 +261,11 @@ body:not(.pre) .abre{display:none}
 <div class="next" id="next3c" hidden></div>
 <div class="evo" id="evo" hidden></div>
 <div class="offer" id="offer" hidden></div>
-<div class="tools"><button type="button" id="copy">Copiar meu resultado</button><button type="button" id="clear">Recomeçar</button></div>
+<div class="tools"><button type="button" id="copy">Copiar meu resultado</button><button type="button" id="clear">Recomeçar</button><button type="button" id="troca">Trocar: dono ou líder</button></div>
 <details><summary>Como a conta é feita</summary><ul id="how"></ul></details>
 </aside>
 </div>
-<div class="hv dep">
+<div class="hv dep so-d">
 <p class="k">Agora veja como o Desafio fecha esse vazamento</p>
 <video id="vdee" controls playsinline preload="metadata" poster="video-como-funciona.jpg" width="1280" height="720"><source src="video-como-funciona.mp4" type="video/mp4"></video>
 </div>
@@ -236,8 +274,9 @@ body:not(.pre) .abre{display:none}
 <div class="in2">
 <div>
 <p class="k">Desafio Empresário de Elite</p>
-<h2 id="dee-t">Saber quanto você perde é o primeiro passo. Agora feche esse vazamento em 7 dias.</h2>
-<p>Quem conduz é o Sargento Bittencourt: veterano das Forças Especiais do Exército, empresário e diretor internacional. Ele explica na prática como fazer isso na sua empresa, um passo por dia, em 7 aulas.</p>
+<h2 id="dee-t"><span class="so-d">Saber quanto você perde é o primeiro passo. Agora feche esse vazamento em 7 dias.</span><span class="so-l">Você já sabe quantas horas perde. Em 7 dias, monte com a sua equipe quem resolve o quê.</span></h2>
+<p>Quem conduz é o Sargento Bittencourt: veterano das Forças Especiais do Exército, empresário e diretor internacional. Ele explica na prática como fazer isso <span class="so-d">na sua empresa</span><span class="so-l">na sua área</span>, um passo por dia, em 7 aulas.</p>
+<p class="so-l"><b>Para você que é líder:</b> as aulas falam com o dono da empresa. Você usa o mesmo método na sua área, dentro da autonomia que já tem.</p>
 <p>No Desafio você destrava as duas ferramentas abaixo e aplica com a sua equipe.</p>
 </div>
 <div>
@@ -249,11 +288,11 @@ body:not(.pre) .abre{display:none}
 <div class="locks">
 <article class="lk">
 <div class="hd"><svg width="30" height="30" viewBox="0 0 24 24" aria-hidden="true"><path fill="#d9b45a" d="M12 2a5 5 0 0 0-5 5v3H6a2 2 0 0 0-2 2v8a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2v-8a2 2 0 0 0-2-2h-1V7a5 5 0 0 0-5-5Zm-3 5a3 3 0 0 1 6 0v3H9V7Zm3 7a2 2 0 0 1 1 3.7V19h-2v-1.3A2 2 0 0 1 12 14Z"/></svg><h3>Plano 3C</h3></div>
-<p class="tg">Quem resolve cada problema da sua empresa</p>
+<p class="tg">Quem resolve cada problema <span class="so-d">da sua empresa</span><span class="so-l">da sua área</span></p>
 <ol>
 <li><b>1 · Conduta: o que fazer na hora?</b><span class="bl" aria-hidden="true">Quem encontra o problema age, registra e avisa. Não espera ninguém mandar.</span></li>
 <li><b>2 · Contingência: qual é o plano B?</b><span class="bl" aria-hidden="true">O líder reorganiza para a operação não parar e o cliente não sentir.</span></li>
-<li><b>3 · Comando: o que só o dono decide?</b><span class="bl" aria-hidden="true">Regra, contrato, pessoa e dinheiro fora do padrão. Só isso chega até você.</span></li>
+<li><b>3 · Comando: <span class="so-d">o que só o dono decide?</span><span class="so-l">o que precisa subir para o dono?</span></b><span class="bl" aria-hidden="true">Regra, contrato, pessoa e dinheiro fora do padrão. Só isso chega até você.</span></li>
 </ol>
 <p class="ov">Trancado: liberado no Desafio</p>
 </article>
@@ -277,7 +316,7 @@ body:not(.pre) .abre{display:none}
 <script>
 {
 /* Estimativas: cada uma é um campo que o empresário pode ajustar. Valores de partida = os da planilha original do Desafio. */
-const Q=[
+const QD=[
  {k:"int",g:"Onde vaza",q:"Quantas vezes por dia alguém interrompe você para uma decisão simples?",why:"Pessoalmente, por WhatsApp ou ligação: \"Posso fazer?\", \"Como resolvo?\", \"Onde está?\". A interrupção não custa só o tempo da pergunta. Uma pesquisa da Universidade da Califórnia (Gloria Mark) mediu que quem é interrompido leva em média 23 minutos para voltar à tarefa que fazia. Aqui usamos 20 minutos, por baixo.",u:"vezes",st:1,ch:[1,2,3,4,5,6,8,10,15,20],ex:"Toque no número mais perto da sua rotina. A conta começa na hora.",
   adj:[["aInt","Minutos que cada interrupção toma",15,5,"min"]]},
  {k:"op",g:"Onde vaza",q:"Fora essas interrupções, quantas horas por semana você gasta resolvendo problemas que a equipe deveria resolver?",why:"Cliente reclamando, entrega atrasada, máquina parada: o que tem dono, mas cai em você. Não conte de novo o tempo das interrupções da pergunta anterior.",u:"horas",st:1,ex:"Exemplo: 5 horas por semana."},
@@ -291,6 +330,17 @@ const Q=[
  {k:"imp",g:"Onde vaza",q:"Neste mês, quantas vezes você precisou voltar atrás numa decisão e corrigir?",why:"Decisão tomada com pressa ou cansado que depois teve de ser desfeita: pedido mudado, ordem cancelada, acordo refeito. Conte só as que deram trabalho para corrigir.",u:"vezes",st:1,ex:"Exemplo: 2 vezes.",
   adj:[["aImpH","Horas suas para corrigir cada uma",1,1,"h"],["aImpE","Horas da equipe para corrigir cada uma",1,1,"h"],["aImpR","Gasto em dinheiro para corrigir cada uma (frete, multa, material perdido). Se não teve, deixe 0",0,50,"R$"]]}
 ];
+/* Líder: só tempo. Reusa as perguntas do dono que medem horas; nenhuma pergunta de dinheiro. */
+const pg=(k,o)=>({...QD.find(q=>q.k===k),...o});
+const QL=[
+ pg("int"),
+ pg("op"),
+ pg("err",{adj:[["aErrDono","Minutos seus em cada erro",15,5,"min"]]}),
+ pg("imp",{ex:"Exemplo: 2 vezes.",adj:[["aImpH","Horas suas para corrigir cada uma",1,1,"h"]]}),
+ pg("hd",{g:"Sua rotina",why:"Com isso, as horas perdidas viram dias de trabalho seus. Conte também o tempo no celular resolvendo coisa do trabalho."})
+];
+let m="dono",Q=QD;
+const lid=()=>m==="lider";
 const FOCO=20;
 const CK="https://checkout.pagtrust.com.br/ck52783028?funnel=fn1be0f57e";
 const L={
@@ -299,10 +349,13 @@ const L={
  err:["Erros e retrabalho","Conduta","Dia 2","Cada erro que se repete pede um passo a passo de quem faz o quê."],
  adi:["Decisões paradas","Comando","Dia 4","Só o que é seu chega até você, e chega pronto para decidir."],
  imp:["Decisões desfeitas","Filtro decisório","Dia 5","Passe a decisão pelo filtro antes de agir cansado ou com pressa."]};
+const LL={...L,
+ int:["Interrupções","Conduta","Dia 2","Rotina escrita responde à pergunta antes de ela chegar em você."],
+ op:["Problemas que não são seus","Contingência","Dia 3","Combine até onde cada pessoa resolve sozinha. O que cabe nesse limite não chega em você."]};
 const DL=[1,2,3];
 const esc=s=>String(s??"").replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
-const D={};Q.forEach(q=>(q.adj||[]).forEach(a=>D[a[0]]=a[2]));
-const ST={};Q.forEach(q=>{ST[q.k]=q.st;(q.adj||[]).forEach(a=>ST[a[0]]=a[3])});DL.forEach(j=>ST["dv"+j]=500);
+const D={};QD.forEach(q=>(q.adj||[]).forEach(a=>D[a[0]]=a[2]));
+const ST={};QD.forEach(q=>{ST[q.k]=q.st;(q.adj||[]).forEach(a=>ST[a[0]]=a[3])});DL.forEach(j=>ST["dv"+j]=500);
 const KEY="calc-dee-v6";
 let v={},i=0;
 /* abre sempre zerada: as respostas de uma visita anterior não voltam (o histórico para comparar continua) */
@@ -320,10 +373,20 @@ const calc=()=>{
   adi:DL.reduce((s,j)=>s+n("dv"+j),0),
   imp:n("imp")*(n("aImpH")*H+n("aImpE")*T+n("aImpR"))};
  const h=n("int")*W*mi/60+n("op")*4+n("err")*4*n("aErrDono")/60+n("imp")*n("aImpH");
- return {H,T,W,c,h,mi,t:Object.values(c).reduce((a,b)=>a+b,0)};
+ const ch={int:n("int")*W*mi/60,op:n("op")*4,err:n("err")*4*n("aErrDono")/60,imp:n("imp")*n("aImpH")};
+ return {H,T,W,c,ch,h,mi,t:Object.values(c).reduce((a,b)=>a+b,0)};
 };
 const explain=k=>{
  const r=calc(),x=n(k);
+ if(lid()){
+  if(!x)return "";
+  if(k==="int")return `Cada interrupção custa <b>${num(r.mi,0)} min</b> seus: ${num(n("aInt"),0)} do assunto + <b>${FOCO} para voltar ao foco</b>. ${num(x,1)} por dia = ${hm(x*r.mi)} por dia, <b>${hm(x*r.mi*n("aDias"))} por semana</b>.`;
+  if(k==="op")return `São <b>${num(x,1)} h por semana</b>, ou ${num(x*4,1)} h no mês, com problemas que não são seus.`;
+  if(k==="err")return `${num(x,1)} por semana × ${num(n("aErrDono"),0)} min seus = <b>${hm(x*n("aErrDono"))} por semana</b>.`;
+  if(k==="imp")return `${num(x,1)} no mês × ${num(n("aImpH"),1)} h sua = <b>${num(r.ch.imp,1)} h por mês</b>.`;
+  if(k==="hd")return `Você trabalha ${num(x*n("aDias"),1)} h por semana e perde <b>${num(r.h/4,1)} h</b> com o que respondeu até aqui.`;
+  return "";
+ }
  if(k==="hd")return r.H?`Sua hora vale <b>${brl(r.H)}</b>. Conta: ${brl(n("sal"))} ÷ (${num(n("hd"),1)} h × ${num(r.W,0)} dias no mês). Esse é o preço de cada hora que você perde.`:"";
  if(k==="eq")return r.T?`Cada hora da equipe custa <b>${brl(r.T)}</b>. Conta: ${brl(n("eq"))} ÷ 220 horas, o divisor da CLT para jornada de 44 h por semana. Sem contar encargos, então é por baixo.`:"";
  if(k==="adi"){const it=DL.filter(j=>n("dv"+j));if(!it.length)return "";
@@ -345,13 +408,17 @@ const draw=()=>{
  <div class="track"><i style="width:${(i+1)/Q.length*100}%"></i></div>
  <h2>${q.list?q.q:`<label for="f-${q.k}">${q.q}</label>`}</h2>${q.ch?"":`<p class="why">${q.why}</p>`}
  ${q.ch?`<div class="chips" role="group" aria-label="Escolha um número">${q.ch.map(c=>`<button type="button" class="chip${v[q.k]!==undefined&&+v[q.k]===c?" on":""}" data-c="${c}">${c}</button>`).join("")}</div><p class="ou">Ou digite outro número:</p>`:""}${q.list?`<div class="dl">${DL.map(j=>`<div class="drow"><input class="txt" id="t-${j}" data-t="dn${j}" placeholder="Decisão ${j}" aria-label="Decisão ${j}" value="${esc(v["dn"+j])}" autocomplete="off">${field("dv"+j,"R$ por mês")}</div>`).join("")}</div>`:field(q.k,q.u,1)}<p class="ex">${q.ex}</p>${q.ch?`<details class="whyd"><summary>Por que isso custa caro</summary><p class="why">${q.why}</p></details>`:""}${adj}<div id="x">${box(q.k)}</div><p class="err" id="e"></p>
- <div class="nav"><button class="btn ghost" type="button" id="back" ${i?"":"disabled"}>← Voltar</button><button class="btn" type="button" id="next">${last?"Ver meu diagnóstico":"Próxima →"}</button></div>`;
+ <div class="nav"><button class="btn ghost" type="button" id="back">← Voltar</button><button class="btn" type="button" id="next">${last?"Ver meu diagnóstico":"Próxima →"}</button></div>`;
 };
 const parse=s=>{s=String(s).trim().toLowerCase().replace(/^r\$\s*/,"");if(!s)return "";const m=s.match(/^([\d.,]+)\s*mil$/);if(m){const b=parseFloat(m[1].replace(",","."));return Number.isFinite(b)?b*1000:""}const t=/^\d{1,3}(\.\d{3})+(,\d+)?$/.test(s)||s.includes(",")?s.replace(/\./g,"").replace(",","."):s;const x=parseFloat(t);return Number.isFinite(x)&&x>=0?x:""};
-const HK="calc-dee-hist";
-const hist=()=>{try{return JSON.parse(localStorage.getItem(HK))||[]}catch(e){return []}};
-const save=()=>{try{localStorage.setItem(KEY,JSON.stringify({v,i}))}catch(e){}};
-const how=()=>{const r=calc();document.getElementById("how").innerHTML=[
+const HK=()=>lid()?"calc-dee-hist-lider":"calc-dee-hist";
+const hist=()=>{try{return JSON.parse(localStorage.getItem(HK()))||[]}catch(e){return []}};
+const save=()=>{try{localStorage.setItem(KEY,JSON.stringify({v,i,m}))}catch(e){}};
+const how=()=>{const r=calc();document.getElementById("how").innerHTML=(lid()?[
+ `Cada interrupção: ${num(n("aInt"),0)} min do assunto + ${FOCO} min para voltar ao foco. A pesquisa de Gloria Mark (Universidade da Califórnia) mediu 23 min em média.`,
+ `Cada erro: ${num(n("aErrDono"),0)} min seus. Cada decisão desfeita: ${num(n("aImpH"),1)} h sua.`,
+ `Semana de ${num(n("aDias"),0)} dias e mês de 4 semanas (o mês real tem 4,3). Por isso o resultado é um tempo mínimo.`,
+ `As estimativas de cada pergunta podem ser ajustadas na própria pergunta.`]:[
  `Sua hora = o que você tira por mês ÷ (horas por dia × dias por semana × 4).`,
  `Hora da equipe = salário médio ÷ 220 horas (divisor da CLT para 44 h por semana), sem encargos.`,
  `Cada interrupção: ${num(n("aInt"),0)} min do assunto + ${FOCO} min para voltar ao foco. A pesquisa de Gloria Mark (Universidade da Califórnia) mediu 23 min em média.`,
@@ -359,9 +426,38 @@ const how=()=>{const r=calc();document.getElementById("how").innerHTML=[
  `Decisões paradas: entra só o valor por mês que você mesmo escreveu para cada uma.`,
  `Cada decisão desfeita: ${num(n("aImpH"),1)} h sua + ${num(n("aImpE"),1)} h da equipe para corrigir${n("aImpR")?` + ${brl(n("aImpR"))} de gasto`:""}.`,
  `Mês de 4 semanas (o mês real tem 4,3). Por isso o resultado é um valor mínimo.`,
- `As estimativas de cada pergunta podem ser ajustadas na própria pergunta.`].map(t=>`<li>${t}</li>`).join("")};
+ `As estimativas de cada pergunta podem ser ajustadas na própria pergunta.`]).map(t=>`<li>${t}</li>`).join("")};
+const hs=x=>num(x,x<10?1:0)+" h";
+const renderL=()=>{
+ const r=calc(),s=r.h/4,$=id=>document.getElementById(id),ok=r.h>0;
+ $("lbl").textContent="Quanto tempo seu vai embora";
+ $("tot").innerHTML=`${hs(s)}<small> por semana</small>`;
+ $("mlbl").textContent="Horas perdidas por semana";$("mtot").textContent=hs(s);
+ $("vh").hidden=true;
+ $("rec").hidden=!ok;$("rec").innerHTML=`Meta do Desafio: recuperar pelo menos 30%, ou <b>${hs(s*.3)} por semana</b><small>É uma meta, não uma garantia: depende de quanto você aplica e da autonomia que tem.</small>`;
+ $("ano").textContent=num(r.h*12,0)+" h";
+ $("hrs").textContent=num(r.h,0)+" h";
+ const d=n("hd")?r.h/n("hd"):0;
+ $("dias").textContent=num(d,1)+(d>=1&&d<2?" dia":" dias");
+ const ks=Object.keys(r.ch).sort((a,b)=>r.ch[b]-r.ch[a]),mx=Math.max(...Object.values(r.ch),.1),top=ks[0],x=LL[top];
+ $("bars").innerHTML=ks.map(k=>`<div class="bar${k===top&&ok?" top":""}"><span>${LL[k][0]}</span><span class="v">${hs(r.ch[k]/4)}</span><div class="t"><i style="width:${(r.ch[k]/mx*100).toFixed(1)}%"></i></div></div>`).join("");
+ const tot=n("hd")*r.W,warn=tot&&r.h>tot?`<p class="go">Atenção: as horas perdidas (${num(r.h,0)} h no mês) passaram das horas que você trabalha (${num(tot,0)} h). Revise as respostas: provavelmente algum tempo foi contado duas vezes.</p>`:"";
+ $("diag").innerHTML=warn+(ok?`<h3>O que mais toma seu tempo: ${x[0].toLowerCase()}</h3><p>São ${Math.round(r.ch[top]/r.h*100)}% das horas que você perde: ${hs(r.ch[top]/4)} por semana.</p><p class="go">Comece pelo pilar ${x[1]}, no ${x[2]} do Desafio. ${x[3]}</p>`:`<h3>Seu diagnóstico aparece aqui</h3><p>Responda as perguntas. A cada resposta, a conta se atualiza.</p>`);
+ $("plan").hidden=$("next3c").hidden=$("offer").hidden=!ok;
+ $("plan").innerHTML=ok?`<h3>O que cabe nessas ${hs(s)} por semana</h3><p>Esse tempo hoje vai para apagar incêndio. De volta na sua mão, ele serve para:</p><ul class="uses"><li>Planejar a semana antes que ela atropele você</li><li>Treinar a equipe para resolver sem você</li><li>Acompanhar de perto o resultado da sua área</li><li>Levar ao chefe a solução, não o problema</li></ul>`:"";
+ $("next3c").innerHTML=ok?`<h3>O caminho daqui para frente</h3><ol class="seq"><li class="ok"><b>Diagnóstico</b> feito. O que mais toma seu tempo: ${x[0].toLowerCase()}.</li><li><b>Plano 3C</b> 🔒 quem resolve cada problema: Conduta, Contingência e Comando.</li><li><b>Filtro decisório</b> 🔒 o que decidir agora, delegar ou deixar para depois.</li></ol><p>O Plano 3C e o Filtro decisório são liberados dentro do Desafio.</p><button class="cta l" type="button" id="snap">Guardar este diagnóstico para comparar depois</button>`:"";
+ $("offer").innerHTML=ok?`<h3>Em 7 dias, pare de ser quem resolve tudo.</h3><p>O que você aprende a montar no Desafio:</p><ul class="efe"><li><b>Conduta:</b> a equipe sabe o que fazer sem perguntar. Você é menos interrompido.</li><li><b>Contingência:</b> existe um plano B. O imprevisto não para o seu dia.</li><li><b>Comando:</b> fica claro o que você decide e o que precisa subir.</li></ul><a class="cta g" href="${CK}" target="_blank" rel="noopener">Começar o Desafio por R$ 67</a><small>As aulas falam com o dono da empresa. Você aplica na sua área, dentro da autonomia que já tem.</small>`:"";
+ const ev=$("evo"),f=hist()[0];
+ if(f&&ok&&Math.round(r.h)!==f.h){const dif=f.h-r.h;ev.hidden=false;
+  ev.innerHTML=`<h3>Antes e depois</h3><div class="vs"><div><span>Primeiro diagnóstico (${f.d})</span><b>${hs(f.h/4)}</b><span>por semana</span></div><div><span>Agora</span><b>${hs(s)}</b><span>por semana</span></div></div>`+(dif>0?`<p class="dn">Você recuperou ${hs(dif/4)} por semana</p>`:`<p>Ainda sem redução. Aplique o pilar ${x[1]} e refaça daqui a 7 dias.</p>`);
+ }else{ev.hidden=true;ev.innerHTML=""}
+ if(ok&&n("hd")>0&&!window._lead){window._lead=1;window.fbq&&fbq("track","Lead",{content_name:"Calculadora do líder"})}
+ how();save();
+};
 const render=()=>{
+ if(lid())return renderL();
  const r=calc();
+ document.getElementById("lbl").textContent="Quanto você perde por mês";
  document.getElementById("tot").innerHTML=`${brl(r.t)}<small> por mês</small>`;
  {const zero=!(r.t>0)&&r.h>0;document.getElementById("mtot").textContent=zero?num(r.h,0)+" h":brl(r.t);document.getElementById("mlbl").textContent=zero?"Horas suas perdidas por mês":"Custo por mês"}
  {const a=document.getElementById("vh"),b=document.getElementById("rec");a.hidden=!(r.H>0);a.innerHTML=`Sua hora vale <b>${brl(r.H)}</b>`;b.hidden=!(r.t>0);b.innerHTML=`Meta do Desafio: recuperar pelo menos 30%, ou <b>${brl(r.t*.3)} por mês</b><small>É uma meta, não uma garantia: depende de quanto você aplica.</small>`}
@@ -404,15 +500,15 @@ const render=()=>{
  how();save();
 };
 const upd=()=>{document.getElementById("x").innerHTML=box(Q[i].k)};
-const sent={};const tk=(ev,o)=>{const id=ev+(o&&o.pergunta||"");if(sent[id]||!window.fbq)return;sent[id]=1;fbq("trackCustom",ev,o||{})};const go=to=>{if(to>i)tk("CalcP"+(i+1),{pergunta:i+1,tema:Q[i].k});i=to;draw();render();const f=document.getElementById(Q[i].list?"t-1":"f-"+Q[i].k);if(f&&window.innerWidth>820)f.focus({preventScroll:true})};
-card.addEventListener("input",e=>{tk("CalcInicio");if(i===Q.length-1)tk("CalcP"+Q.length,{pergunta:Q.length,tema:Q[i].k});const t=e.target.dataset.t;if(t){v[t]=e.target.value.slice(0,80);upd();save();return}const k=e.target.dataset.k;if(!k)return;v[k]=parse(e.target.value);document.getElementById("e").textContent="";upd();render()});
+const sent={};const tk=(ev,o)=>{const id=ev+(o&&o.pergunta||"");if(sent[id]||!window.fbq)return;sent[id]=1;fbq("trackCustom",ev,o||{})};const go=to=>{if(to>i)tk((lid()?"CalcL":"CalcP")+(i+1),{pergunta:i+1,tema:Q[i].k});i=to;draw();render();const f=document.getElementById(Q[i].list?"t-1":"f-"+Q[i].k);if(f&&window.innerWidth>820)f.focus({preventScroll:true})};
+card.addEventListener("input",e=>{tk("CalcInicio");if(i===Q.length-1)tk((lid()?"CalcL":"CalcP")+Q.length,{pergunta:Q.length,tema:Q[i].k});const t=e.target.dataset.t;if(t){v[t]=e.target.value.slice(0,80);upd();save();return}const k=e.target.dataset.k;if(!k)return;v[k]=parse(e.target.value);document.getElementById("e").textContent="";upd();render()});
 card.addEventListener("focusout",e=>{const k=e.target.dataset.k;if(k&&e.target.tagName==="INPUT"&&k in D&&v[k]===""){v[k]=0;e.target.value=0;upd();render()}});
 card.addEventListener("keydown",e=>{if(e.key==="Enter"&&e.target.dataset.k)document.getElementById("next").click()});
 card.addEventListener("click",e=>{if(e.target.closest("button"))tk("CalcInicio");
  const b=e.target.closest("button");if(!b)return;const q=Q[i];
  if(b.dataset.c){v[q.k]=+b.dataset.c;card.querySelectorAll(".chip").forEach(c=>c.classList.toggle("on",c===b));document.getElementById("f-"+q.k).value=v[q.k];upd();render();const at=i;setTimeout(()=>{if(i===at)go(i+1)},350);return}
  if(b.dataset.d){const k=b.dataset.k;v[k]=Math.max(0,n(k)+Number(b.dataset.d)*ST[k]);document.getElementById("f-"+k).value=v[k];upd();render()}
- else if(b.id==="back"&&i)go(i-1);
+ else if(b.id==="back"){if(i)go(i-1);else abrir()}
  else if(b.id==="next"){
   if(q.req&&!n(q.k)){document.getElementById("e").textContent="Preencha este número para a conta funcionar.";return}
   if(i<Q.length-1)go(i+1);else document.getElementById("res").scrollIntoView({behavior:"smooth",block:"start"});
@@ -420,16 +516,25 @@ card.addEventListener("click",e=>{if(e.target.closest("button"))tk("CalcInicio")
 });
 document.getElementById("clear").addEventListener("click",()=>{v={};go(0)});
 document.getElementById("res").addEventListener("click",e=>{if(e.target.id!=="snap")return;const r=calc();const hs=hist();
- hs.push({d:new Date().toLocaleDateString("pt-BR"),t:Math.round(r.t),h:Math.round(r.h)});try{localStorage.setItem(HK,JSON.stringify(hs.slice(-12)))}catch(err){}
+ hs.push({d:new Date().toLocaleDateString("pt-BR"),t:Math.round(r.t),h:Math.round(r.h)});try{localStorage.setItem(HK(),JSON.stringify(hs.slice(-12)))}catch(err){}
  render();const b=document.getElementById("snap");if(b)b.textContent=hs.length===1?"Guardado. Refaça daqui a 7 dias e compare":"Guardado. Compare com o primeiro diagnóstico"});
 document.getElementById("copy").addEventListener("click",async e=>{
  const r=calc(),top=Object.keys(r.c).sort((a,b)=>r.c[b]-r.c[a])[0];
- const t=`O tempo que minha empresa perde custa no mínimo ${brl(r.t)} por mês (${brl(r.t*12)} em 1 ano), e são ${num(r.h,0)} horas do meu tempo. Maior vazamento: ${L[top][0].toLowerCase()}.`;
+ const t=lid()?`Perco no mínimo ${hs(r.h/4)} por semana com problemas que a equipe poderia resolver (${num(r.h,0)} h por mês). O que mais toma meu tempo: ${LL[Object.keys(r.ch).sort((a,b)=>r.ch[b]-r.ch[a])[0]][0].toLowerCase()}.`:`O tempo que minha empresa perde custa no mínimo ${brl(r.t)} por mês (${brl(r.t*12)} em 1 ano), e são ${num(r.h,0)} horas do meu tempo. Maior vazamento: ${L[top][0].toLowerCase()}.`;
  try{await navigator.clipboard.writeText(t);e.target.textContent="Copiado"}catch(err){e.target.textContent="Não deu para copiar"}
  setTimeout(()=>e.target.textContent="Copiar meu resultado",2000);
 });
 draw();render();
-document.getElementById("start").addEventListener("click",()=>{tk("CalcAbertura");document.body.classList.remove("pre");window.scrollTo(0,0);const f=document.getElementById("f-int");if(f&&window.innerWidth>820)f.focus({preventScroll:true})});
+const abrir=()=>{document.body.classList.add("pre");window.scrollTo(0,0)};
+document.getElementById("troca").addEventListener("click",abrir);
+document.getElementById("esc").addEventListener("click",e=>{const b=e.target.closest("[data-perfil]");if(!b)return;
+ if(b.dataset.perfil!==m){m=b.dataset.perfil;v={}}
+ Q=lid()?QL:QD;i=0;document.body.classList.toggle("lider",lid());
+ tk("CalcAbertura");tk(lid()?"CalcLider":"CalcDono");
+ document.body.classList.remove("pre");draw();render();window.scrollTo(0,0);
+ const f=document.getElementById("f-int");if(f&&window.innerWidth>820)f.focus({preventScroll:true})});
+/* anúncio de líder usa ?perfil=lider: o cartão dele vem primeiro */
+if(new URLSearchParams(location.search).get("perfil")==="lider")document.getElementById("esc").prepend(document.getElementById("op-lider"));
 }
 </script>
 <script>(()=>{const v=document.getElementById("vdee");let p=0;v&&v.addEventListener("play",()=>{if(!p&&window.fbq){p=1;fbq("trackCustom","VideoDesafioPlay")}})})();</script>
