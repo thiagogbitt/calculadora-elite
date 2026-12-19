@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Calculadora do custo oculto</title>
-<meta name="claude:search" content="Calculadora em português que mostra quanto custa o tempo que uma empresa perde por mês com interrupções, erros e decisões paradas. Abre em branco e faz oito perguntas simples, uma por tela, com exemplo, a conta explicada e estimativas que a pessoa pode ajustar. O resultado aparece num painel escuro com o valor mínimo do mês e do ano, barras por tipo de perda e por onde começar. No fim mostra as metas de redução de 30% e 50% com o método. Abre com a chamada Você tem uma equipe? e a escolha entre dono (8 perguntas, conta de tempo e dinheiro) e líder (5 perguntas, conta só de tempo), com os ganhos de cada um; o resultado mostra o valor da hora do dono, a perda do mês e a meta de recuperação; depois dele vem o vídeo do Sargento explicando o Desafio, o banner e uma chamada para o Desafio de R$ 67 no fim da página. Parecida com um diagnóstico empresarial passo a passo.">
+<meta name="claude:search" content="Calculadora em português que mostra quanto custa o tempo que uma empresa perde por mês com interrupções, erros e decisões desfeitas. Abre em branco e faz sete perguntas simples, uma por tela, com exemplo, a conta explicada e estimativas que a pessoa pode ajustar. O resultado aparece num painel escuro com o valor mínimo do mês e do ano, barras por tipo de perda e por onde começar. No fim mostra as metas de redução de 30% e 50% com o método. Abre com a chamada Você tem uma equipe? e a escolha entre dono (7 perguntas, conta de tempo e dinheiro) e líder (5 perguntas, conta só de tempo), com os ganhos de cada um; o resultado mostra o valor da hora do dono, a perda do mês e a meta de recuperação; depois dele vem o vídeo do Sargento explicando o Desafio, o banner e uma chamada para o Desafio de R$ 67 no fim da página. Parecida com um diagnóstico empresarial passo a passo.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@600;700;800&family=Barlow:wght@400;500;600&display=swap" rel="stylesheet">
 <style>
@@ -205,6 +205,8 @@ body:not(.lider) .so-l,body.lider .so-d{display:none!important}
 .chip{height:58px;border:2px solid var(--line);border-radius:12px;background:var(--bg);color:var(--ink);font:800 28px "Barlow Condensed",sans-serif;cursor:pointer}
 .chip:hover{border-color:var(--gold)}
 .chip.on{background:var(--gold);border-color:var(--gold);color:var(--bg)}
+.ctx{margin:0 0 12px;font-weight:600;font-size:16px}
+.tr{display:block;margin:10px auto 0;min-height:44px;border:0;background:none;color:var(--gold);font:600 15px Barlow,sans-serif;text-decoration:underline;cursor:pointer}
 .ou{margin:12px 0 6px;font-size:15px;color:var(--mut)}
 .whyd{margin:14px 0 0}
 .whyd summary{cursor:pointer;color:var(--gold);font-weight:600;font-size:15px}
@@ -228,7 +230,7 @@ body:not(.lider) .so-l,body.lider .so-d{display:none!important}
 <p class="gh">O que você ganha</p>
 <ul><li><b>Na conta grátis:</b> descobre quantas horas e quanto dinheiro escapam por mês, sem aparecer em nenhuma conta</li><li><b>No Desafio:</b> aprende a tirar de cima de você o que a equipe pode resolver</li><li><b>Com isso:</b> imagine o que dá para fazer com mais horas sobrando e com o dinheiro oculto que deixa de sair</li></ul>
 <button class="cta g" type="button" data-perfil="dono">Calcular meu tempo e dinheiro</button>
-<p class="free">8 perguntas. Grátis.</p>
+<p class="free">7 perguntas. Grátis.</p>
 </article>
 <article class="op" id="op-lider">
 <h2>Sou líder de equipe</h2>
@@ -328,7 +330,6 @@ const QD=[
  {k:"hd",g:"Sua hora",q:"Quantas horas por dia você trabalha?",why:"Junto com o valor anterior, vira o preço da sua hora. Conte também o tempo no celular resolvendo coisa da empresa.",u:"horas",st:1,ex:"Exemplo: 10 horas.",req:1,
   adj:[["aDias","Dias que você trabalha por semana",5,1,"dias"]]},
  {k:"eq",g:"Sua equipe",q:"Qual o salário médio da sua equipe?",why:"Sem contar você. Quando alguém da equipe para ou erra, esse tempo também custa.",u:"R$",st:100,ex:"Exemplo: R$ 2.500.",req:1},
- {k:"adi",g:"Onde vaza",list:1,q:"Que decisões importantes estão paradas esperando você?",why:"Escreva até 3 e quanto cada uma custa por mês enquanto não sai. Só você sabe esse número, então a calculadora não chuta nada aqui. Se nenhuma estiver parada, deixe em branco e siga.",ex:"Como estimar: reajuste de preço adiado = o que deixa de entrar por mês sem o reajuste. Funcionário que não rende e você não substitui = a parte do salário que não volta em trabalho. Fornecedor ruim que você não troca = o que ele faz você perder por mês."},
  {k:"imp",g:"Onde vaza",q:"Neste mês, quantas vezes você precisou voltar atrás numa decisão e corrigir?",why:"Decisão tomada com pressa ou cansado que depois teve de ser desfeita: pedido mudado, ordem cancelada, acordo refeito. Conte só as que deram trabalho para corrigir.",u:"vezes",st:1,ex:"Exemplo: 2 vezes.",
   adj:[["aImpH","Horas suas para corrigir cada uma",1,1,"h"],["aImpE","Horas da equipe para corrigir cada uma",1,1,"h"],["aImpR","Gasto em dinheiro para corrigir cada uma (frete, multa, material perdido). Se não teve, deixe 0",0,50,"R$"]]}
 ];
@@ -341,7 +342,7 @@ const QL=[
  pg("imp",{ex:"Exemplo: 2 vezes.",adj:[["aImpH","Horas suas para corrigir cada uma",1,1,"h"]]}),
  pg("hd",{g:"Sua rotina",why:"Com isso, as horas perdidas viram dias de trabalho seus. Conte também o tempo no celular resolvendo coisa do trabalho."})
 ];
-let m="dono",Q=QD;
+let m="dono",Q=QD,dir=false;
 const lid=()=>m==="lider";
 const FOCO=20;
 const CK="https://checkout.pagtrust.com.br/ck52783028?funnel=fn1be0f57e";
@@ -349,7 +350,6 @@ const L={
  int:["Interrupções","Conduta","Dia 2","Rotina escrita responde a pergunta antes de ela chegar até você."],
  op:["Problemas que não são seus","Contingência","Dia 3","Defina até onde o líder decide sem você. O que cabe nesse limite não sobe."],
  err:["Erros e retrabalho","Conduta","Dia 2","Cada erro que se repete pede um passo a passo de quem faz o quê."],
- adi:["Decisões paradas","Comando","Dia 4","Só o que é seu chega até você, e chega pronto para decidir."],
  imp:["Decisões desfeitas","Filtro decisório","Dia 5","Passe a decisão pelo filtro antes de agir cansado ou com pressa."]};
 const LL={...L,
  int:["Interrupções","Conduta","Dia 2","Rotina escrita responde à pergunta antes de ela chegar em você."],
@@ -372,7 +372,6 @@ const calc=()=>{
   int:n("int")*W*mi/60*H,
   op:n("op")*4*H,
   err:n("err")*4*(n("aErrEq")/60*T+n("aErrDono")/60*H),
-  adi:DL.reduce((s,j)=>s+n("dv"+j),0),
   imp:n("imp")*(n("aImpH")*H+n("aImpE")*T+n("aImpR"))};
  const h=n("int")*W*mi/60+n("op")*4+n("err")*4*n("aErrDono")/60+n("imp")*n("aImpH");
  const ch={int:n("int")*W*mi/60,op:n("op")*4,err:n("err")*4*n("aErrDono")/60,imp:n("imp")*n("aImpH")};
@@ -391,8 +390,6 @@ const explain=k=>{
  }
  if(k==="hd")return r.H?`Sua hora vale <b>${brl(r.H)}</b>. Conta: ${brl(n("sal"))} ÷ (${num(n("hd"),1)} h × ${num(r.W,0)} dias no mês). Esse é o preço de cada hora que você perde.`:"";
  if(k==="eq")return r.T?`Cada hora da equipe custa <b>${brl(r.T)}</b>. Conta: ${brl(n("eq"))} ÷ 220 horas, o divisor da CLT para jornada de 44 h por semana. Sem contar encargos, então é por baixo.`:"";
- if(k==="adi"){const it=DL.filter(j=>n("dv"+j));if(!it.length)return "";
-  return `${it.map(j=>`${esc(v["dn"+j])||"Decisão "+j}: ${brl(n("dv"+j))}`).join(" + ")} = <b>${brl(r.c.adi)} por mês</b>. Os valores são os que você estimou, sem nenhum número da calculadora.`}
  if(!x)return "";
  if(k==="int")return `Cada interrupção custa <b>${num(r.mi,0)} min</b> seus: ${num(n("aInt"),0)} do assunto + <b>${FOCO} para voltar ao foco</b>. ${num(x,1)} por dia = ${hm(x*r.mi)} por dia, ${hm(x*r.mi*r.W)} no mês × ${brl(r.H)} = <b>${brl(r.c.int)} por mês</b>.`;
  if(k==="op")return `${num(x,1)} h por semana × 4 semanas = ${num(x*4,1)} h no mês × ${brl(r.H)} = <b>${brl(r.c.op)} por mês</b>.`;
@@ -406,11 +403,11 @@ const card=document.getElementById("card");
 const draw=()=>{
  const q=Q[i],last=i===Q.length-1;
  const adj=q.adj?`<div class="adj"><p class="adjh">Estimativas desta conta. Já vêm preenchidas por baixo: ajuste para a sua realidade.</p>${q.adj.map(a=>`<div class="arow"><label for="f-${a[0]}">${a[1]}</label>${field(a[0],a[4])}</div>`).join("")}</div>`:"";
- card.innerHTML=`<div class="prog"><span>Pergunta ${i+1} de ${Q.length}</span><b>${q.g}</b></div>
+ card.innerHTML=`${dir&&!i?`<p class="ctx">${lid()?"Para líderes: veja quantas horas por semana você pode recuperar.":"Para donos: veja quanto tempo e dinheiro você pode recuperar."}</p>`:""}<div class="prog"><span>Pergunta ${i+1} de ${Q.length}</span><b>${q.g}</b></div>
  <div class="track"><i style="width:${(i+1)/Q.length*100}%"></i></div>
  <h2>${q.list?q.q:`<label for="f-${q.k}">${q.q}</label>`}</h2>${q.ch?"":`<p class="why">${q.why}</p>`}
  ${q.ch?`<div class="chips" role="group" aria-label="Escolha um número">${q.ch.map(c=>`<button type="button" class="chip${v[q.k]!==undefined&&+v[q.k]===c?" on":""}" data-c="${c}">${c}</button>`).join("")}</div><p class="ou">Ou digite outro número:</p>`:""}${q.list?`<div class="dl">${DL.map(j=>`<div class="drow"><input class="txt" id="t-${j}" data-t="dn${j}" placeholder="Decisão ${j}" aria-label="Decisão ${j}" value="${esc(v["dn"+j])}" autocomplete="off">${field("dv"+j,"R$ por mês")}</div>`).join("")}</div>`:field(q.k,q.u,1)}<p class="ex">${q.ex}</p>${q.ch?`<details class="whyd"><summary>Por que isso custa caro</summary><p class="why">${q.why}</p></details>`:""}${adj}<div id="x">${box(q.k)}</div><p class="err" id="e"></p>
- <div class="nav"><button class="btn ghost" type="button" id="back">← Voltar</button><button class="btn" type="button" id="next">${last?"Ver meu diagnóstico":"Próxima →"}</button></div>`;
+ <div class="nav"><button class="btn ghost" type="button" id="back">← Voltar</button><button class="btn" type="button" id="next">${last?"Ver meu diagnóstico":"Próxima →"}</button></div>${dir&&!i?`<button class="tr" type="button" data-perfil="${lid()?"dono":"lider"}">${lid()?"Sou dono da empresa":"Sou líder, não dono"}</button>`:""}`;
 };
 const parse=s=>{s=String(s).trim().toLowerCase().replace(/^r\$\s*/,"");if(!s)return "";const m=s.match(/^([\d.,]+)\s*mil$/);if(m){const b=parseFloat(m[1].replace(",","."));return Number.isFinite(b)?b*1000:""}const t=/^\d{1,3}(\.\d{3})+(,\d+)?$/.test(s)||s.includes(",")?s.replace(/\./g,"").replace(",","."):s;const x=parseFloat(t);return Number.isFinite(x)&&x>=0?x:""};
 const HK=()=>lid()?"calc-dee-hist-lider":"calc-dee-hist";
@@ -425,7 +422,6 @@ const how=()=>{const r=calc();document.getElementById("how").innerHTML=(lid()?[
  `Hora da equipe = salário médio ÷ 220 horas (divisor da CLT para 44 h por semana), sem encargos.`,
  `Cada interrupção: ${num(n("aInt"),0)} min do assunto + ${FOCO} min para voltar ao foco. A pesquisa de Gloria Mark (Universidade da Califórnia) mediu 23 min em média.`,
  `Cada erro: ${num(n("aErrEq"),0)} min da equipe + ${num(n("aErrDono"),0)} min seus.`,
- `Decisões paradas: entra só o valor por mês que você mesmo escreveu para cada uma.`,
  `Cada decisão desfeita: ${num(n("aImpH"),1)} h sua + ${num(n("aImpE"),1)} h da equipe para corrigir${n("aImpR")?` + ${brl(n("aImpR"))} de gasto`:""}.`,
  `Mês de 4 semanas (o mês real tem 4,3). Por isso o resultado é um valor mínimo.`,
  `As estimativas de cada pergunta podem ser ajustadas na própria pergunta.`]).map(t=>`<li>${t}</li>`).join("")};
@@ -507,7 +503,7 @@ const sent={};const tk=(ev,o)=>{const id=ev+(o&&o.pergunta||"");if(sent[id]||!wi
 card.addEventListener("input",e=>{tk("CalcInicio");if(i===Q.length-1)tk((lid()?"CalcL":"CalcP")+Q.length,{pergunta:Q.length,tema:Q[i].k});const t=e.target.dataset.t;if(t){v[t]=e.target.value.slice(0,80);upd();save();return}const k=e.target.dataset.k;if(!k)return;v[k]=parse(e.target.value);document.getElementById("e").textContent="";upd();render()});
 card.addEventListener("focusout",e=>{const k=e.target.dataset.k;if(k&&e.target.tagName==="INPUT"&&k in D&&v[k]===""){v[k]=0;e.target.value=0;upd();render()}});
 card.addEventListener("keydown",e=>{if(e.key==="Enter"&&e.target.dataset.k)document.getElementById("next").click()});
-card.addEventListener("click",e=>{if(e.target.closest("button"))tk("CalcInicio");
+card.addEventListener("click",e=>{const tp=e.target.closest("[data-perfil]");if(tp){entrar(tp.dataset.perfil);return}if(e.target.closest("button"))tk("CalcInicio");
  const b=e.target.closest("button");if(!b)return;const q=Q[i];
  if(b.dataset.c){v[q.k]=+b.dataset.c;card.querySelectorAll(".chip").forEach(c=>c.classList.toggle("on",c===b));document.getElementById("f-"+q.k).value=v[q.k];upd();render();const at=i;setTimeout(()=>{if(i===at)go(i+1)},350);return}
  if(b.dataset.d){const k=b.dataset.k;v[k]=Math.max(0,n(k)+Number(b.dataset.d)*ST[k]);document.getElementById("f-"+k).value=v[k];upd();render()}
@@ -530,14 +526,17 @@ document.getElementById("copy").addEventListener("click",async e=>{
 draw();render();
 const abrir=()=>{document.body.classList.add("pre");window.scrollTo(0,0)};
 document.getElementById("troca").addEventListener("click",abrir);
-document.getElementById("esc").addEventListener("click",e=>{const b=e.target.closest("[data-perfil]");if(!b)return;
- if(b.dataset.perfil!==m){m=b.dataset.perfil;v={}}
+const entrar=p=>{
+ if(p!==m){m=p;v={}}
  Q=lid()?QL:QD;i=0;document.body.classList.toggle("lider",lid());
- tk("CalcAbertura");tk(lid()?"CalcLider":"CalcDono");
  document.body.classList.remove("pre");draw();render();window.scrollTo(0,0);
- const f=document.getElementById("f-int");if(f&&window.innerWidth>820)f.focus({preventScroll:true})});
-/* anúncio de líder usa ?perfil=lider: o cartão dele vem primeiro */
-if(new URLSearchParams(location.search).get("perfil")==="lider")document.getElementById("esc").prepend(document.getElementById("op-lider"));
+ const f=document.getElementById("f-int");if(f&&window.innerWidth>820)f.focus({preventScroll:true})};
+document.getElementById("esc").addEventListener("click",e=>{const b=e.target.closest("[data-perfil]");if(!b)return;
+ dir=false;entrar(b.dataset.perfil);tk("CalcAbertura");tk(lid()?"CalcLider":"CalcDono")});
+/* quem vem do anúncio já abre na pergunta 1: ?perfil=dono, ?perfil=lider ou o utm_content do anúncio dos donos. Link normal abre na escolha. */
+{const u=new URLSearchParams(location.search),p=u.get("perfil")||(u.get("utm_content")==="b1_equipe"?"dono":"");
+ if(p==="lider")document.getElementById("esc").prepend(document.getElementById("op-lider"));
+ if(p==="lider"||p==="dono"){dir=true;entrar(p)}}
 }
 </script>
 <script>(()=>{const v=document.getElementById("vdee");let p=0;v&&v.addEventListener("play",()=>{if(!p&&window.fbq){p=1;fbq("trackCustom","VideoDesafioPlay")}})})();</script>
